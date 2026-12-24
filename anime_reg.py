@@ -58,7 +58,7 @@ def main():
         log('fallback email', email)
     user = 'shahin9247' + ''.join(random.choice(string.digits) for _ in range(3))
     name = 'Shahin Ahmed'
-    pw = 'Kq7vN2xR9pLm4Tzs'
+    pw = 'Kq7vN2xR9pLm4T'
     acct = {'user': user, 'password': pw, 'name': name, 'email': email, 'mail_pw': mpw, 'mail_token': mtok}
     json.dump(acct, open('anime_account.json', 'w'), ensure_ascii=False, indent=1)
 
