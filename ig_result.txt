@@ -1,0 +1,12 @@
+url: https://www.instagram.com/dimez2025/ | title: Instagram
+body head: dimez2025 105 публикаций 131 подписчиков 95 подписок Искусство 💙 Funny animated stories 🦸 Blue Hero cartoon adventures 🧩 Play Blue Hero Puzzles! 🎮 Find my games on Microsoft Store Подписаться Отправить сообщение Meta Информация Блог Вакансии Помощь API Конфиденциальность Условия Места Популярное Instagram Lite Meta AI Muse Threads Загрузка контактов и лица, не являющиеся пользователями Meta Verified Русский Afrikaans العربية Čeština Dansk Deutsch Ελληνικά English English (UK) Español (España) Español فارسی Suomi Français עברית Bahasa Indonesia Italiano 日本語 한국어 Bahasa Melayu Norsk Nederlands Polski Português (Brasil) Português (Portugal) Русский Svenska ภาษาไทย Filipino Türkçe 中文(简体) 中文(台灣) বাংলা ગુજરાતી हिन्दी Hrvatski Magyar ಕನ್ನಡ മലയാളം मराठी नेपाली ਪੰਜਾਬੀ සිංහල Slovenčina தமிழ் తెలుగు اردو Tiếng Việt 中文(香港) Български Français (Canada) Română Српски Українська © 2026 Instagram from Meta Сообщения
+buttons: [["", "Ещё", true], ["dimez2025", "", true], ["131 подписчиков", "", true], ["95 подписок", "", true], ["💙 Funny animated stories\n🦸 Blue Hero c", "", true], ["Подписаться", "", true], ["Отправить сообщение", "", true], ["Meta", "", true], ["Информация", "", true], ["Блог", "", true], ["Вакансии", "", true], ["Помощь", "", true], ["API", "", true], ["Конфиденциальность", "", true], ["Условия", "", true], ["Места", "", true], ["Популярное", "", true], ["Instagram Lite", "", true], ["Meta AI", "", true], ["Muse", "", true], ["Threads", "", true], ["Загрузка контактов и лица, не являющиеся", "", true], ["Meta Verified", "", true], ["Сообщения", "Сообщения", true], ["", "Пользователь Instagram", true], ["", "Анастасия Данилова", true], ["", "Quataro", true]]
+clicked: Подписаться
+buttons after: ["", "", "💙 Funny animated stories\n🦸 Blue Hero c", "Подписки", "Отправить сообщение", "", "saree.on.goddess\npeya Bipasha | ঢাকাইয়া", "", "Подписаться", "taylacrystyna\n~TAILA CRISTINA~❤️", "", "Подписаться", "eshasaima\nsaima_rahman_esha", "", "Подписаться", "shuvo_6643\nSHUVO", "", "Подписаться", "sekka848\nБекка", "", "Подписаться", "xc_mjg\nGuatemalan®", "", "Подписаться", "atnu_ig\nATNU", "", "Подписаться", "dream_chaser_86\nPiklu Biswas", "", "Подписаться", "amd453272\nMD ARMAN", "", "Подписаться", "martynov4742\nВиктор Мартынов", "", "Подписаться", "", "Сообщения", "", ""]
+kw Following False
+kw Подписки True
+kw Отменить False
+kw Requested False
+kw Запрошено False
+kw Follow False
+kw Подписаться True
