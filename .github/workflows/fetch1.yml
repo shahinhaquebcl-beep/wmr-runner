@@ -1,0 +1,25 @@
+name: fetch1
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pages
+        run: |
+          curl -sS -m 40 -L -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' -o ap_home.html 'https://anime-spaces.ru/' || true
+          for p in index/ user/ registration reg login signup signup/ user/login user/registration; do
+            code=$(curl -sS -m 20 -L -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' -o "ap_$(echo $p | tr '/' '_').html" -w '%{http_code}' "https://anime-spaces.ru/$p" || true)
+            echo "$p -> $code"
+          done
+          ls -la ap_*.html
+      - name: Commit
+        run: |
+          git config user.email bot@example.com
+          git config user.name bot
+          git add ap_*.html
+          git commit -m "fetch anime-spaces pages" || true
+          git push || true
