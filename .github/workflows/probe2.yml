@@ -1,0 +1,41 @@
+name: probe2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recon anime-spaces
+        run: |
+          python3 - <<'EOF'
+          import urllib.request, re, html
+          def get(u):
+              req=urllib.request.Request(u, headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'})
+              try:
+                  r=urllib.request.urlopen(req, timeout=30); return r.geturl(), r.status, r.read().decode('utf-8','ignore')
+              except Exception as e: return u, 'ERR:'+str(e)[:100], ''
+          out=[]
+          base='https://anime-spaces.ru/'
+          url,st,s=get(base)
+          out.append(f'HOME {url} {st} len={len(s)}')
+          links=re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', s, re.S)
+          for h,t in links:
+              t=html.unescape(re.sub(r'<[^>]+>','',t)).strip()
+              if any(k in (h+t).lower() for k in ['reg','вход','войти','профил','личн','кабинет','login','auth','sign']):
+                  out.append(f'LINK {h[:120]} | {t[:60]}')
+          for cand in ['registration','reg','registration.html','reg.html','user/registration','user/reg','user/login','login','auth']:
+              u,st2,s2=get(base+cand)
+              forms=re.findall(r'<form[^>]*>.*?</form>', s2, re.S|re.I)
+              info=[]
+              for f in forms[:6]:
+                  act=re.search(r'action="([^"]*)"', f, re.I); meth=re.search(r'method="([^"]*)"', f, re.I)
+                  inputs=re.findall(r'<(?:input|select|textarea)[^>]*name="([^"]+)"[^>]*>', f, re.I)
+                  types=re.findall(r'<input[^>]*type="([^"]+)"[^>]*name="([^"]+)"', f, re.I)
+                  info.append({'act':act.group(1) if act else '', 'm':meth.group(1) if meth else '', 'names':inputs, 'types':types})
+              out.append(f'TRY {cand} -> {u} {st2} len={len(s2)} title={re.findall(r"<title[^>]*>(.*?)</title>", s2, re.S|re.I)[:1]} forms={info}')
+          open('probe.txt','w').write('\n'.join(out))
+          print('\n'.join(out)[:6000])
+          EOF
+          curl -s -X PUT -H "Authorization: Bearer ${{ github.token }}" -H 'Accept: application/vnd.github+json' https://api.github.com/repos/${{ github.repository }}/contents/probe.txt -d "$(python3 -c "import json,base64;print(json.dumps({'message':'probe2','content':base64.b64encode(open('probe.txt','rb').read()).decode(),'sha':'$(curl -s -H 'Authorization: Bearer ${{ github.token }}' https://api.github.com/repos/${{ github.repository }}/contents/probe.txt | python3 -c 'import json,sys;print(json.load(sys.stdin).get("sha",""))')'}))")" | head -c 200
