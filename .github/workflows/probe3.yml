@@ -1,0 +1,36 @@
+name: probe3
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recon forms
+        run: |
+          python3 - <<'EOF'
+          import urllib.request, re, html
+          req=urllib.request.Request('https://anime-spaces.ru/', headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'})
+          r=urllib.request.urlopen(req, timeout=30); s=r.read().decode('utf-8','ignore'); final=r.geturl()
+          out=[f'FINAL {final} len={len(s)}']
+          for f in re.findall(r'<form[^>]*>.*?</form>', s, re.S|re.I)[:10]:
+              out.append('FORM: '+re.sub(r'\s+',' ',f)[:1200])
+          out.append('--- inputs all:')
+          for m in re.finditer(r'<(input|select|textarea|button)[^>]*>', s, re.I):
+              tag=m.group(0)
+              if any(k in tag.lower() for k in ['name=','value=','onclick']):
+                  out.append(re.sub(r'\s+',' ',tag)[:220])
+          out.append('--- js urls with login/reg/user:')
+          for u in set(re.findall(r'["\\'](/[^"\\' ]*(?:login|reg|user|auth|profile)[^"\\' ]*)["\\']', s, re.I)):
+              out.append(u[:160])
+          out.append('--- external scripts:')
+          for u in re.findall(r'<script[^>]+src="([^"]+)"', s, re.I)[:20]: out.append(u[:160])
+          out.append('--- social login:')
+          for m in re.finditer(r'(vk\.com|ok\.ru|mail\.ru|yandex|google|discord|telegram|t\.me)[^"\\'<> ]{0,80}', s, re.I):
+              t=m.group(0)
+              if any(k in t.lower() for k in ['login','auth','oauth','redirect','reg']): out.append(t[:200])
+          open('probe.txt','w').write('\n'.join(out))
+          print('\n'.join(out)[:9000])
+          EOF
+          curl -s -X PUT -H "Authorization: Bearer ${{ github.token }}" -H 'Accept: application/vnd.github+json' https://api.github.com/repos/${{ github.repository }}/contents/probe.txt -d "$(python3 -c "import json,base64,urllib.request;req=urllib.request.Request('https://api.github.com/repos/${{ github.repository }}/contents/probe.txt',headers={'Authorization':'Bearer ${{ github.token }}'});sha=json.load(urllib.request.urlopen(req)).get('sha');print(json.dumps({'message':'probe3','content':base64.b64encode(open('probe.txt','rb').read()).decode(),'sha':sha}))")" | head -c 200
