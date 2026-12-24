@@ -1,0 +1,30 @@
+name: grab
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+        default: 'https://anime-spaces.ru/'
+      out:
+        required: true
+        default: 'anime_home.html'
+permissions:
+  contents: write
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Grab page
+        env:
+          URL: ${{ inputs.url }}
+          OUT: ${{ inputs.out }}
+        run: |
+          curl -sS -L -m 40 -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' -D "${OUT}.hdr" -o "$OUT" "$URL"
+          head -1 "${OUT}.hdr" || true
+          ls -l "$OUT" "${OUT}.hdr"
+          git config user.name benchbot
+          git config user.email benchbot@users.noreply.github.com
+          git add "$OUT" "${OUT}.hdr"
+          git commit -m "grab $OUT" || true
+          git push
