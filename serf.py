@@ -72,6 +72,54 @@ def nav(page):
         pass
 
 
+def osn_text(page):
+    try:
+        return page.evaluate("() => { const e=document.getElementById('osn_money'); return e ? e.innerText.trim() : ''; }")
+    except Exception:
+        return ''
+
+
+def wait_credited(page, baseline, timeout=6.0):
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        o = osn_text(page)
+        try:
+            o_val = float(o.replace(',', '.'))
+        except Exception:
+            o_val = None
+        if o_val is not None and o_val > baseline + 1e-9:
+            return True, 'osn=' + o
+        try:
+            st = page.evaluate("""() => {
+                const e = document.getElementById('money_mes');
+                if (!e) return null;
+                return {disp: getComputedStyle(e).display, txt: (e.innerText || '').trim()};
+            }""")
+        except Exception:
+            st = None
+        if st and st.get('disp') != 'none':
+            t = st.get('txt') or ''
+            if 'Просматривайте этот сайт' in t or 'Ошибка' in t:
+                return False, t[:120]
+        page.wait_for_timeout(400)
+    return False, osn_text(page)
+
+
+def direct_credit(page):
+    try:
+        return page.evaluate("""async () => {
+            const fd = new FormData();
+            fd.append('hash', localStorage.getItem('hash') || '');
+            fd.append('sid', localStorage.getItem('sid') || '');
+            fd.append('mt', window._tkn || '');
+            const r = await fetch('check_serf_new.php', {method: 'POST', body: fd,
+                credentials: 'same-origin', headers: {'X-Requested-With': 'XMLHttpRequest'}});
+            return (await r.text()).trim();
+        }""")
+    except Exception as e:
+        return 'ERR:' + str(e)[:80]
+
+
 def main():
     cookies = load_cookies()
     if not cookies:
@@ -125,6 +173,7 @@ def main():
             cand.sort(key=lambda c: -c['eff'])
             c = cand[0]
             cid, timer = c['id'], c['timer']
+            baseline = b if b is not None else 0.0
 
             np = None
             try:
@@ -163,25 +212,89 @@ def main():
                     target_page.wait_for_load_state('domcontentloaded', timeout=20000)
                 except Exception:
                     pass
+                try:
+                    target_page.evaluate("() => window.scrollBy(0, 300)")
+                except Exception:
+                    pass
                 target_page.wait_for_timeout(int((timer + PAD) * 1000))
-            finally:
-                if is_popup:
+            except Exception as e:
+                log('view err', cid, str(e)[:80])
+
+            if is_popup:
+                try:
+                    target_page.close()
+                except Exception:
+                    pass
+                page.bring_to_front()
+                try:
+                    for _ in range(40):
+                        if page.evaluate("() => window.temp") == 2:
+                            break
+                        page.wait_for_timeout(300)
+                except Exception:
+                    pass
+                try:
+                    page.evaluate("() => window.dispatchEvent(new Event('focus'))")
+                except Exception:
+                    pass
+                ok, detail = wait_credited(page, baseline, 6.0)
+                if not ok:
                     try:
-                        target_page.close()
+                        page.evaluate("() => { if (typeof check_serf === 'function') check_serf(); }")
                     except Exception:
                         pass
-            page.bring_to_front()
-            nav(page)
-            nb = balance(page)
-            delta = (nb - b) if (nb is not None and b is not None) else None
-            present = page.evaluate("""(id) => !!document.getElementById('adstatus' + id)""", cid)
-            log('id=%s p=%s t=%s -> bal %s (d=%s) present=%s' % (cid, c['price'], timer, nb, delta, present))
+                    ok, detail = wait_credited(page, baseline, 5.0)
+                if not ok:
+                    res = direct_credit(page)
+                    log('direct credit ->', res[:120])
+                    if res.startswith('ok'):
+                        ok = True
+                        detail = res
+                log('id=%s p=%s t=%s -> ok=%s | %s' % (cid, c['price'], timer, ok, (detail or '')[:90]))
+                nav(page)
+                nb = balance(page)
+                delta = (nb - baseline) if nb is not None else None
+                log('  after: bal=%s delta=%s' % (nb, delta))
+                if (not ok) and delta is not None and delta > 0.0001:
+                    ok = True
+            else:
+                p2 = context.new_page()
+                try:
+                    p2.goto(SERF_URL, wait_until='domcontentloaded', timeout=45000)
+                    try:
+                        p2.evaluate("() => window.dispatchEvent(new Event('focus'))")
+                    except Exception:
+                        pass
+                    ok, detail = wait_credited(p2, baseline, 3.0)
+                    if not ok:
+                        res = direct_credit(p2)
+                        log('direct credit ->', res[:120])
+                        if res.startswith('ok'):
+                            ok = True
+                            detail = res
+                    log('id=%s p=%s t=%s -> ok=%s | %s' % (cid, c['price'], timer, ok, (detail or '')[:90]))
+                except Exception as e:
+                    ok = False
+                    log('same-tab credit err', cid, str(e)[:90])
+                finally:
+                    try:
+                        p2.close()
+                    except Exception:
+                        pass
+                page.bring_to_front()
+                nav(page)
+                nb = balance(page)
+                delta = (nb - baseline) if nb is not None else None
+                log('  after: bal=%s delta=%s' % (nb, delta))
+                if (not ok) and delta is not None and delta > 0.0001:
+                    ok = True
+
             if nb is not None:
                 b = nb
-            if not (delta and delta > 0.0001):
-                fail.add(cid)
-            else:
+            if ok:
                 done += 1
+            else:
+                fail.add(cid)
             if b is not None and b >= TARGET:
                 log('TARGET REACHED balance=%s' % b)
                 break
