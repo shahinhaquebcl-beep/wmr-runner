@@ -1,0 +1,13 @@
+domains raw: []
+EXCEPTION: Traceback (most recent call last):
+  File "/home/runner/work/wmr-runner/wmr-runner/anime_reg.py", line 118, in <module>
+    main()
+  File "/home/runner/work/wmr-runner/wmr-runner/anime_reg.py", line 39, in main
+    email, mpw, mtok = mktemp()
+                       ^^^^^^^^
+  File "/home/runner/work/wmr-runner/wmr-runner/anime_reg.py", line 26, in mktemp
+    dom = d[0]['domain']
+          ~^^^
+IndexError: list index out of range
+
+EXIT=1
