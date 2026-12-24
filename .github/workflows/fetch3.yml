@@ -1,0 +1,23 @@
+name: fetch3
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch reg
+        run: |
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+          curl -sS -m 30 -L -A "$UA" -c cj_ap.txt -b cj_ap.txt -o ap_reg3.html 'https://anime-spaces.ru/index/3' || true
+          curl -sS -m 30 -L -A "$UA" -c cj_ap.txt -b cj_ap.txt -o ap_login40.html 'https://anime-spaces.ru/index/40' || true
+          ls -la ap_reg3.html ap_login40.html
+      - name: Commit
+        run: |
+          git config user.email bot@example.com
+          git config user.name bot
+          git add ap_reg3.html ap_login40.html
+          git commit -m "fetch anime reg" || true
+          git push || true
