@@ -1,0 +1,23 @@
+== DNS ==
+193.109.247.23  anime-spaces.ru
+== HTTP ==
+status=200 size=93022 ip=193.109.247.23
+HTTP/2 200 
+server: nginx
+date: Thu, 24 Dec 2026 11:08:43 GMT
+content-type: text/html; charset=UTF-8
+vary: Accept-Encoding
+vary: Accept-Encoding
+cache-control: no-cache,no-store
+pragma: no-cache
+vary: host
+set-cookie: 0turki-cityuCoz=; path=/; expires=Tue, 24-Dec-2024 11:08:43 GMT; Secure; HttpOnly; domain=.anime-spaces.ru
+set-cookie: 0turki-cityuCoz=; path=/; expires=Tue, 24-Dec-2024 11:08:43 GMT; Secure; HttpOnly; domain=.anime-spaces.ru
+set-cookie: 0turki-cityuCoz=; path=/; expires=Tue, 24-Dec-2024 11:08:43 GMT; Secure; HttpOnly; domain=.anime-spaces.ru
+set-cookie: 0turki-cityuzll=1798110523; path=/; expires=Fri, 24-Dec-2027 11:08:43 GMT; Secure; domain=.anime-spaces.ru
+last-modified: Thu, 24 Dec 2026 10:44:50 GMT
+cache-control: private
+== TITLE ==
+Аниме онлайн - ANIME-SPACES
+len 85678
+links: ['https://anime-spaces.ru/regulation', 'https://anime-spaces.ru/regulation']
