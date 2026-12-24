@@ -17,14 +17,14 @@ jobs:
       - name: Install Playwright
         run: pip install playwright && python -m playwright install --with-deps chromium > /tmp/install.log 2>&1 || (tail -30 /tmp/install.log; exit 1)
       - name: Run
-        run: |
-          python -u anime_reg.py; echo "EXIT=$?" >> anime_result.txt
+        run: python -u anime_reg.py || echo "EXIT=$?" >> anime_result.txt
       - name: Commit
         if: always()
         run: |
           git config user.email bot@example.com
           git config user.name bot
-          git add anime_result.txt anime_*.png anime_account.json anime_state.json 2>/dev/null || true
+          git add -A anime_result.txt 2>/dev/null || true
+          git add -A anime_reg_form.png anime_after_submit.png anime_profile.png anime_account.json anime_state.json 2>/dev/null || true
           git status --short
           git commit -m "anime reg attempt" || true
-          git push origin HEAD:main
+          git push origin HEAD:main || true
