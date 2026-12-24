@@ -1,0 +1,25 @@
+name: fetch2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch js
+        run: |
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+          curl -sS -m 30 -A "$UA" -o ap_main.js 'https://anime-spaces.ru/.s/t/2301/main.js' || true
+          curl -sS -m 30 -A "$UA" -o ap_uwnd.js 'https://anime-spaces.ru/.s/src/uwnd.min.js' || true
+          curl -sS -m 30 -L -A "$UA" -o ap_users.html 'https://anime-spaces.ru/users/' || true
+          curl -sS -m 30 -L -A "$UA" -o ap_forum.html 'https://anime-spaces.ru/forum/' || true
+          ls -la ap_main.js ap_uwnd.js ap_users.html ap_forum.html
+      - name: Commit
+        run: |
+          git config user.email bot@example.com
+          git config user.name bot
+          git add ap_main.js ap_uwnd.js ap_users.html ap_forum.html
+          git commit -m "fetch anime js" || true
+          git push || true
