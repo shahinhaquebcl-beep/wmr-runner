@@ -1,0 +1,29 @@
+name: anime-login
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright
+        run: pip install playwright && python -m playwright install --with-deps chromium > /tmp/install.log 2>&1 || (tail -30 /tmp/install.log; exit 1)
+      - name: Run
+        run: python -u anime_login.py || echo "EXIT=$?" >> anime_login_result.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.email bot@example.com
+          git config user.name bot
+          git add -A anime_login_result.txt anime_*.png anime_state2.json 2>/dev/null || true
+          git status --short
+          git commit -m "anime login attempt" || true
+          git push origin HEAD:main || true
