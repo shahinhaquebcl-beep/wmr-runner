@@ -1,0 +1,26 @@
+name: anime-reg
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Run
+        run: python -u anime_reg.py || true
+      - name: Commit
+        if: always()
+        run: |
+          git config user.email bot@example.com
+          git config user.name bot
+          git add anime_result.txt anime_*.png anime_account.json anime_state.json 2>/dev/null || true
+          git commit -m "anime reg attempt" || true
+          git push || true
