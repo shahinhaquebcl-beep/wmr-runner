@@ -21,7 +21,11 @@ def get_json(url, headers=None):
 
 def mktemp():
     d = get_json('https://api.mail.tm/domains')
-    dom = d['hydra:member'][0]['domain']
+    log('domains raw:', json.dumps(d)[:300])
+    if isinstance(d, list):
+        dom = d[0]['domain']
+    else:
+        dom = d['hydra:member'][0]['domain']
     rnd = ''.join(random.choice(string.ascii_lowercase + string.digits) for _ in range(10))
     addr = f'{rnd}@{dom}'
     pw = 'An9' + rnd + '!x'
@@ -100,7 +104,7 @@ def main():
     try:
         time.sleep(5)
         msgs = get_json('https://api.mail.tm/messages', {'Authorization': 'Bearer ' + mtok})
-        lst = msgs.get('hydra:member', [])
+        lst = msgs if isinstance(msgs, list) else msgs.get('hydra:member', [])
         log('mails:', [(m.get('subject'), m.get('from')) for m in lst])
         if lst:
             mid = lst[0]['id']
