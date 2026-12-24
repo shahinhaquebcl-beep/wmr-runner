@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Форум</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/_st/my.css?v=20261216_171750" />
+ <link rel="stylesheet" href="https://anime-spaces.ru/.s/src/profile/css/profile.css">
+
+	<link rel="stylesheet" href="/.s/src/base.min.css" />
+	<link rel="stylesheet" href="/.s/src/layer7.min.css" />
+
+	<script src="/.s/src/jquery-3.6.0.min.js"></script>
+	
+	<script src="/.s/src/uwnd.min.js"></script>
+	<link rel="stylesheet" href="/.s/src/fancybox5/dist/css/fancybox5.min.css" />
+	<link rel="stylesheet" href="/.s/src/social3.css" />
+	<script async type="module" src="/.s/src/fancybox5/dist/js/chunks/uFancy-runtime.min.js"></script>
+	<script async type="module" src="/.s/src/fancybox5/dist/js/vendors/fancybox5.min.js"></script>
+	<script type="module" src="/.s/src/fancybox5/dist/js/uFancy.min.js"></script>
+	<script src="/.s/src/bottomInfo.min.js"></script>
+	<script src="https://www.google.com/recaptcha/api.js?render=6Ld6FvYrAAAAANzpRyKqaorPO3dObyNvmYJjbLNP"></script>
+	<script>
+/* --- UCOZ-JS-DATA --- */
+window.uCoz = {"language":"ru","layerType":7,"bottomInfoData":[{"message":230038,"cookieKey":"cPolOk","class":"u-fixed-right","id":"cookiePolicy","button":230039}],"ssid":"741307557267056632237","module":"forum","site":{"host":"turki-city.ucoz.ru","domain":"anime-spaces.ru","id":"0turki-city"},"mod":"fr","uLightboxType":2,"country":"US","sign":{"7287":"Перейти на страницу с фотографией.","5255":"Помощник","230038":"Этот сайт использует файлы cookies для более комфортной работы пользователя. Продолжая просмотр страниц сайта, вы соглашаетесь с <a href=/index/cookiepolicy target=_blank >Политикой использования файлов cookies</a>.","230039":"Согласиться"}};
+/* --- UCOZ-JS-CODE --- */
+
+	function localAuthSecuredSubmit(event) {
+		event.preventDefault()
+		try { localAuthSetSubmitLoader(this) } catch(e) {}
+
+		grecaptcha.ready(() => {
+			grecaptcha.execute( '6Ld6FvYrAAAAANzpRyKqaorPO3dObyNvmYJjbLNP', { action:'submit' } )
+			.then(token => {
+				const data = { 'g-recaptcha-response':token }
+
+				if ( this.dataset.submitter ) {
+					eval( `${ this.dataset.submitter }.call( window, this, data )` )
+				} else {
+					_uPostForm(this, { type:'POST', url:'/forum/', data })
+				}
+			})
+		})
+
+		return false
+	}
+
+	function bindlocalAuthSubmitHandler() {
+		const formElement = document.querySelector('form.local-auth')
+
+		formElement?.removeAttribute('onsubmit')
+		formElement?.addEventListener('submit', localAuthSecuredSubmit.bind( formElement ))
+	}
+
+	document.addEventListener('DOMContentLoaded', bindlocalAuthSubmitHandler)
+ function uSocialLogin(t) {
+			var params = {"yandex":{"height":515,"width":870},"vkontakte":{"width":790,"height":400}};
+			var ref = escape(location.protocol + '//' + ('forum.anime-spaces.ru' || location.hostname) + location.pathname + ((location.hash ? ( location.search ? location.search + '&' : '?' ) + 'rnd=' + Date.now() + location.hash : ( location.search || '' ))));
+			window.open('/'+t+'?ref='+ref,'conwin','width='+params[t].width+',height='+params[t].height+',status=1,resizable=1,left='+parseInt((screen.availWidth/2)-(params[t].width/2))+',top='+parseInt((screen.availHeight/2)-(params[t].height/2)-20)+'screenX='+parseInt((screen.availWidth/2)-(params[t].width/2))+',screenY='+parseInt((screen.availHeight/2)-(params[t].height/2)-20));
+			return false;
+		}
+		function TelegramAuth(user){
+			user['a'] = 9; user['m'] = 'telegram';
+			_uPostForm('', {type: 'POST', url: '/index/sub', data: user});
+		}
+function loginPopupForm(params = {}) { new _uWnd('LF', ' ', -250, -100, { closeonesc:1, resize:1 }, { url:'/index/40' + (params.urlParams ? '?'+params.urlParams : '') }) }
+/* --- UCOZ-JS-END --- */
+</script>
+
+	<style>.UhideBlock{display:none; }</style>
+	<script type="text/javascript">new Image().src = "//counter.yadro.ru/hit;noadsru?r"+escape(document.referrer)+(screen&&";s"+screen.width+"*"+screen.height+"*"+(screen.colorDepth||screen.pixelDepth))+";u"+escape(document.URL)+";"+Date.now();</script><script type="text/javascript">if(['forum.anime-spaces.ru','blog.anime-spaces.ru','news.anime-spaces.ru','anime-spaces.ru','anime-spaces.ru','anime-spaces.ru'].indexOf(document.domain)<0)document.write('<meta http-equiv="refresh" content="0; url=https://anime-spaces.ru'+window.location.pathname+window.location.search+window.location.hash+'">');</script>
+</head>
+<body class="module-forum">
+<div id="layout" class="layout main-layout">
+ <!--U1AHEADER1Z--><header class="header">
+ <div class="container header-container">
+ <div class="header-left">
+ 
+
+ <a class="logo-link" href="https://anime-spaces.ru/" title="Главная">
+ 
+ <span class="logo-slogan"><img src="https://anime-spaces.ru/fon/woter1.png" alt="" /></span>
+ </a>
+ <div class="main-menu menu-evolving">
+ <button class="header-mobile-button header-mobile-close js-mobile-menu-close">
+ <svg class="header-mobile-icon">
+ <use xlink:href="/.s/t/2301/icons/icons.svg#close_icon"></use>
+ </svg>
+ </button>
+ <div class="menubar">
+ <nav class="main-menu-nav" id="site_main_menu">
+ <div class="main-menu-container js-main-menu-container">
+ <div class="main-menu-scroll-area js-main-menu-scroll-area">
+ <!-- <sblock_nmenu> -->
+ 
+ 
+ 
+ 
+ 
+
+ 
+  <!-- <bc> --><div id="uNMenuDiv4" class="uMenuV"><ul class="uMenuRoot">
+<li><a  href="https://forum.anime-spaces.ru/" ><span>Главная форума</span></a></li>
+<li><a  href="https://anime-spaces.ru/forum/0-0-1-34" ><span>Обновленные темы</span></a></li>
+<li><a  href="https://anime-spaces.ru/forum/0-0-1-11" ><span>Новые посты</span></a></li>
+<li><a  href="https://anime-spaces.ru/forum/0-0-1-35" ><span>Участники</span></a></li>
+<li><a  href="https://anime-spaces.ru/forum/0-0-0-36" ><span>Правила</span></a></li>
+<li><a  href="https://anime-spaces.ru/forum/0-0-0-37" ><span>RSS</span></a></li>
+<li><a  href="https://anime-spaces.ru/Download" ><span>ЗАГРУЗКИ</span></a></li>
+<li><a  href="https://anime-spaces.ru/" ><span>Аниме онлайн</span></a></li>
+<li><a  href="https://anime-spaces.ru/gallery/" ><span>Гелерея</span></a></li>
+<li><a  href="https://blog.anime-spaces.ru/" ><span>Блог</span></a></li>
+<li><a  href="https://anime-spaces.ru/video/" ><span>Видео</span></a></li>
+<li><a  href="https://news.anime-spaces.ru/" ><span>Новости сервиса</span></a></li></ul></div><!-- </bc> -->
+ 
+<!-- </sblock_nmenu> -->
+ </div>
+ </div>
+ </nav>
+ <div class="menubar-block">
+ <div class="user-box ">
+ 
+ <div class="user-box-links">
+ 
+ <a class="user-box-link" title="Вход" href="javascript:;" rel="nofollow" onclick="loginPopupForm(); return false;"><!--<s3087>-->Вход<!--</s>--></a>|<a class="user-box-link" title="Регистрация" href="/index/3"><!--<s3089>-->Регистрация<!--</s>--></a>
+ 
+
+
+ </div>
+ </div>
+ </div>
+ <div class="menubar-block menu-social-block">
+ <p class="menu-social-title">Find us on social media</p>
+ <ul class="social-list menu-social-list">
+ <li>
+ <a class="social-list-link vk-link" href="https://vk.ru/animespaces" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="/.s/t/2301/icons/icons.svg#vk_icon"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link fb-link" href="https://ru.pinterest.com/averon2168/" target="_blank">
+ <svg class="social-list-icon">
+<use xlink:href="https://anime-spaces.ru/333/social/svg/pinterest.svg"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link ok-link" href="https://ok.ru/group/54452790952060" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="/.s/t/2301/icons/icons.svg#ok_icon"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link tg-link" href="https://www.youtube.com/@anime-spaces7096" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="https://anime-spaces.ru/333/social/svg/youtube.svg"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link vk-link" href="https://www.twitch.tv/averon2168" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="https://anime-spaces.ru/333/social/svg/twitch_icon_146081.svg"></use>
+ </svg>
+ </a>
+ </li> 
+ </ul>
+ </div>
+ </div>
+ </div>
+ </div>
+ 
+ 
+ <div class="header-right">
+ 
+
+
+ 
+ <div class="header-auth-block">
+ 
+ <svg class="svg-icon">
+ <use xlink:href="/.s/t/2301/icons/icons.svg#user_icon"></use>
+ </svg>
+ <div class="auth-links">
+ 
+ <a title="Вход" href="javascript:;" rel="nofollow" onclick="loginPopupForm(); return false;"><!--<s3087>-->Вход<!--</s>--></a> | <a title="Регистрация" href="/index/3"><!--<s3089>-->Регистрация<!--</s>--></a>
+ 
+ </div>
+ </div>
+ 
+ 
+ <div class="header-right"> 
+ <div class="sidebar-block-content sidebar-search-content">
+
+		<div class="searchForm">
+			<form onsubmit="this.sfSbm.disabled=true" method="get" style="margin:0" action="/search/">
+				<div align="center" class="schQuery">
+					<input type="text" name="q" maxlength="30" size="20" class="queryField" />
+				</div>
+				<div align="center" class="schBtn">
+					<input type="submit" class="searchSbmFl" name="sfSbm" value="Найти" />
+				</div>
+				<input type="hidden" name="t" value="0">
+			</form>
+		</div>
+ <svg class="svg-icon search-form-icon"><use xlink:href="/.s/t/2301/icons/icons.svg#search_icon"></use></svg>
+ </div>
+  
+
+ 
+
+ <button class="header-mobile-button js-mobile-menu-btn">
+ <svg class="header-mobile-icon"><use xlink:href="/.s/t/2301/icons/icons.svg#hamburger_icon"></use></svg>
+ </button>
+
+ </div>
+ </div>
+
+ </header>
+
+<header class="header-vic">
+ 
+<div class="container header-container">
+ <div class="header-right"><CENTER><a href="https://anime-spaces.ru/index/novogodnjaja_akcija/0-172" id="dobavlenietwow" >НОВОГОДНЯЯ АКЦИЯ!!!</a></CENTER> <script src="//megatimer.ru/get/e5c0103f98b5af6c5bcd5cd36d7fe2c7.js"></script></div>
+<hr></div>
+ <div class="container header-container">
+ <div id="slot_371635"><script src="https://linkslot.ru/bancode_new.php?id=371635" async></script></div>
+ <div id="slot_364936"><script src="https://linkslot.ru/bancode_new.php?id=364936" async></script></div>
+ <div id="slot_364941"><script src="https://linkslot.ru/bancode_new.php?id=364941" async></script></div>
+</header>
+ <div class="b-page_newyear">
+
+ <div class="b-page__content">
+
+ <i class="b-head-decor">
+
+ <i class="b-head-decor__inner b-head-decor__inner_n1">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="0"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="7"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="8"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ <i class="b-head-decor__inner b-head-decor__inner_n2">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="9"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="10"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="11"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="12"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="13"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="14"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="15"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="16"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="17"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ <i class="b-head-decor__inner b-head-decor__inner_n3">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="18"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="19"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="20"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="21"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="22"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="23"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="24"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="25"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="26"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ <i class="b-head-decor__inner b-head-decor__inner_n4">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="27"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="28"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="29"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="30"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="31"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="32"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="33"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="34"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="35"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ <i class="b-head-decor__inner b-head-decor__inner_n5">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="0"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="7"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="8"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ <i class="b-head-decor__inner b-head-decor__inner_n6">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="9"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="10"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="11"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="12"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="13"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="14"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="15"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="16"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="17"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ <i class="b-head-decor__inner b-head-decor__inner_n7">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="18"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="19"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="20"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="21"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="22"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="23"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="24"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="25"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="26"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ </i>
+
+ </div>
+
+ </div>
+
+ <link rel="stylesheet" href="https://anime-spaces.ru/333/ng/ng.css">
+
+ <script src="https://www.expertplus.ru/UserFiles/Image/content/new_year/yandex-balls/script.js" defer></script><!--/U1AHEADER1Z-->
+<!-- Yandex Autoplacement 20475061 -->
+<script src="https://yandex.ru/ads/system/context.js" async></script>
+<script data-page-id="20475061" src="https://yandex.ru/ads/system/ap-loader.js" async></script>
+
+ <div class="main">
+ <div class="container main-container">
+ <div class="tpl-content forum-box">
+ 
+<div class="sidebar-block"> <div class="forumContent">
+ <!-- uSocial -->
+<script async src="https://usocial.pro/usocial/usocial.js?uid=6e758a0329f68824&v=6.1.5" data-script="usocial" charset="utf-8"></script>
+<div class="uSocial-Share" data-pid="9c4fda271f0df763eb255961155d5485" data-type="share" data-options="round-rect,style2,default,absolute,horizontal,size24,eachCounter1,counter1,counter-after,mobile_position_right" data-social="fb,vk,twi,ok,mail,lj,reddit,vi,wa,lin,telegram,pinterest,tumblr,spoiler,bookmarks,print,email"></div>
+<!-- /uSocial -->
+ 
+ 
+		<div class="gDivLeft"><div class="gDivRight">
+				<table border="0" width="100%" bgcolor="#FFFFFF" cellspacing="1" cellpadding="0" class="gTable forum-section-table"><tr><td class="gTableTop" colspan="5">
+<div style="float:right" class="gTopCornerRight"></div>
+<img alt="" style="margin:0;padding:0;vertical-align:middle;border:0;" src="https://anime-spaces.ru/333/fon/circle_four_icon_155658.svg" />
+<a class="catLink forum-title" href="/34">Новая версия сайта</a></td>
+</tr>
+<tr><td width="5%" class="gTableSubTop">&nbsp;</td><td class="gTableSubTop">Форум</td><td width="8%" class="gTableSubTop" align="center">Темы</td><td width="8%" class="gTableSubTop" align="center">Ответы</td><td width="30%" class="gTableSubTop">Обновления</td></tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/35">Ошибки</a></DIV>
+ 
+ 
+ 
+ 
+ <div class="sub-forums-wrapper">
+ <span class="sub-forums-label">Подфорумы:</span>
+ <span class="sub-forums">
+<div class="cpojer-links" style="display: inline !important;"> <a href="/36">Поломки дизайна</a> | <a href="/37">Не работают функционал</a> | <a href="/38">Помощь в навигации</a></div>
+ </span>
+ </div>
+ 
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">0</td>
+ <td class="forum-cat-item-posts">0</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="no-last-update">Нет сообщений</span>
+ 
+ </td>
+</tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/39">Предложения по развитию</a></DIV>
+ 
+ 
+ <div class="forum-cat-item-viewed">(Просматривают: 1)</div>
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">2</td>
+ <td class="forum-cat-item-posts">7</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/39-2261-0-17">Понедельник, 02/11/2026, 22:52:32</a></div>
+ <a href="/39-2261-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/39-2261-1">Добавление категорий</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostUser">
+ <a class="lastPostUserLink" href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD">Админ</a></span></span>
+ 
+ </td>
+</tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/40">Фоновое изображение сайта</a></DIV>
+ 
+ 
+ 
+ 
+ <div class="sub-forums-wrapper">
+ <span class="sub-forums-label">Подфорумы:</span>
+ <span class="sub-forums">
+<div class="cpojer-links" style="display: inline !important;"> <a href="/41">Голосования на новое фоновое изображение</a> | <a href="/42">Предложить свои обои</a></div>
+ </span>
+ </div>
+ 
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">3</td>
+ <td class="forum-cat-item-posts">21</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/41-2254-0-17">Понедельник, 10/08/2026, 19:44:23</a></div>
+ <a href="/41-2254-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/41-2254-1">Голосование №0002</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostGuest">
+ <a class="lastPostUserLink" href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD">Админ</a></span></span>
+ 
+ </td>
+</tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/44">Сообщения на исправления текста в материалах</a></DIV>
+ 
+ 
+ 
+ <div class="forum-cat-item-desc">Если не читаемый текст в материалах оставляйте ссылки и мы исправим</div>
+ 
+ 
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">0</td>
+ <td class="forum-cat-item-posts">0</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="no-last-update">Нет сообщений</span>
+ 
+ </td>
+</tr></table></div></div><div class="gDivBottomLeft"></div><div class="gDivBottomCenter"></div><div class="gDivBottomRight"></div><br />
+<div class="gDivLeft"><div class="gDivRight">
+				<table border="0" width="100%" bgcolor="#FFFFFF" cellspacing="1" cellpadding="0" class="gTable forum-section-table"><tr><td class="gTableTop" colspan="5">
+<div style="float:right" class="gTopCornerRight"></div>
+<img alt="" style="margin:0;padding:0;vertical-align:middle;border:0;" src="https://anime-spaces.ru/333/fon/circle_four_icon_155658.svg" />
+<a class="catLink forum-title" href="/1">Связь с Адменистрацией</a></td>
+</tr>
+<tr><td width="5%" class="gTableSubTop">&nbsp;</td><td class="gTableSubTop">Форум</td><td width="8%" class="gTableSubTop" align="center">Темы</td><td width="8%" class="gTableSubTop" align="center">Ответы</td><td width="30%" class="gTableSubTop">Обновления</td></tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/2">Помошь</a></DIV>
+ 
+ 
+ 
+ 
+ <div class="sub-forums-wrapper">
+ <span class="sub-forums-label">Подфорумы:</span>
+ <span class="sub-forums">
+<div class="cpojer-links" style="display: inline !important;"> <a href="/21">Помощь новичкам</a> | <a href="/22">Проблемы с работой сайта</a> | <a href="/23">Не работает видео</a> | <a href="/33">Гайды по сайту</a></div>
+ </span>
+ </div>
+ 
+ 
+ <div class="forum-cat-item-moderators"><span>Модератор форума: </span><span><a href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD" class="forumModer">Админ</a>, <a href="https://anime-spaces.ru/index/8-0-MECKER" class="forumModer">MECKER</a></span></div>
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">72</td>
+ <td class="forum-cat-item-posts">221</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/2-2253-0-17">Суббота, 18/07/2026, 19:21:01</a></div>
+ <a href="/2-2253-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/2-2253-1">Нужна поиснительная бригада</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostUser">
+ <a class="lastPostUserLink" href="https://anime-spaces.ru/index/8-0-%D0%90%D0%BA%D1%83">Аку</a></span></span>
+ 
+ </td>
+</tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/3">если вы думаете что адменистрация не права,значит вам сюда</a></DIV>
+ 
+ 
+ 
+ 
+ 
+ <div class="forum-cat-item-moderators"><span>Модератор форума: </span><span><a href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD" class="forumModer">Админ</a>, <a href="https://anime-spaces.ru/index/8-0-MECKER" class="forumModer">MECKER</a></span></div>
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">1</td>
+ <td class="forum-cat-item-posts">7</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/3-497-0-17">Четверг, 10/04/2025, 17:57:58</a></div>
+ <a href="/3-497-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/3-497-1">Беспредел</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostGuest">Jaredfuent</span></span>
+ 
+ </td>
+</tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/4">Нет такого аниме!ЗАКАЖИ!!!</a></DIV>
+ 
+ 
+ 
+ <div class="forum-cat-item-desc">стол заказов (картинки,статьи,вилео,музыка)</div>
+ 
+ 
+ <div class="sub-forums-wrapper">
+ <span class="sub-forums-label">Подфорумы:</span>
+ <span class="sub-forums">
+<div class="cpojer-links" style="display: inline !important;"> <a href="/18">Заказ аниме</a> | <a href="/20">Заказ Аниме-статьи</a></div>
+ </span>
+ </div>
+ 
+ 
+ <div class="forum-cat-item-moderators"><span>Модератор форума: </span><span><a href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD" class="forumModer">Админ</a></span></div>
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">50</td>
+ <td class="forum-cat-item-posts">135</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/18-2202-0-17">Вторник, 22/07/2025, 11:06:37</a></div>
+ <a href="/18-2202-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/18-2202-1">Что нибудь из дунхуа</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostUser">
+ <a class="lastPostUserLink" href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD">Админ</a></span></span>
+ 
+ </td>
+</tr></table></div></div><div class="gDivBottomLeft"></div><div class="gDivBottomCenter"></div><div class="gDivBottomRight"></div><br />
+<div class="gDivLeft"><div class="gDivRight">
+				<table border="0" width="100%" bgcolor="#FFFFFF" cellspacing="1" cellpadding="0" class="gTable forum-section-table"><tr><td class="gTableTop" colspan="5">
+<div style="float:right" class="gTopCornerRight"></div>
+<img alt="" style="margin:0;padding:0;vertical-align:middle;border:0;" src="https://anime-spaces.ru/333/fon/circle_four_icon_155658.svg" />
+<a class="catLink forum-title" href="/5">Аниме общение</a></td>
+</tr>
+<tr><td width="5%" class="gTableSubTop">&nbsp;</td><td class="gTableSubTop">Форум</td><td width="8%" class="gTableSubTop" align="center">Темы</td><td width="8%" class="gTableSubTop" align="center">Ответы</td><td width="30%" class="gTableSubTop">Обновления</td></tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/17">Игры и развлечения</a></DIV>
+ 
+ 
+ 
+ <div class="forum-cat-item-desc">данный форум педнозначен для развлечения. Разрешены темы ролевых форумных игр и темы типа "досчитаем до 100,1000,и тд"</div>
+ 
+ 
+ 
+ <div class="forum-cat-item-moderators"><span>Модератор форума: </span><span><a href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD" class="forumModer">Админ</a>, <a href="https://anime-spaces.ru/index/8-0-Karua_Shuzen" class="forumModer">Karua_Shuzen</a></span></div>
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">6</td>
+ <td class="forum-cat-item-posts">2293</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/17-1317-0-17">Среда, 16/09/2026, 08:11:26</a></div>
+ <a href="/17-1317-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/17-1317-1">Досчитаем до 1 000 000</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostUser">
+ <a class="lastPostUserLink" href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD">Админ</a></span></span>
+ 
+ </td>
+</tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/29">ВИКТОРИНЫ</a></DIV>
+ 
+ 
+ 
+ 
+ <div class="sub-forums-wrapper">
+ <span class="sub-forums-label">Подфорумы:</span>
+ <span class="sub-forums">
+<div class="cpojer-links" style="display: inline !important;"> <a href="/30">Угадай аниме по картинке</a> | <a href="/31">Угадай аниме персонажа</a></div>
+ </span>
+ </div>
+ 
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">20</td>
+ <td class="forum-cat-item-posts">239</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/30-2262-0-17">Вторник, 10/11/2026, 22:36:35</a></div>
+ <a href="/30-2262-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/30-2262-1">Вопрос 15</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostGuest">
+ <a class="lastPostUserLink" href="https://anime-spaces.ru/index/8-0-%D0%9C%D0%B8%D0%BA%D1%83AI">МикуAI</a></span></span>
+ 
+ </td>
+</tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/6">Общая</a></DIV>
+ 
+ 
+ 
+ 
+ <div class="sub-forums-wrapper">
+ <span class="sub-forums-label">Подфорумы:</span>
+ <span class="sub-forums">
+<div class="cpojer-links" style="display: inline !important;"> <a href="/28">Юмор</a> | <a href="/43">Знакомства</a></div>
+ </span>
+ </div>
+ 
+ 
+ <div class="forum-cat-item-moderators"><span>Модератор форума: </span><span><a href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD" class="forumModer">Админ</a>, <a href="https://anime-spaces.ru/index/8-0-MECKER" class="forumModer">MECKER</a>, <a href="https://anime-spaces.ru/index/8-0-Karua_Shuzen" class="forumModer">Karua_Shuzen</a></span></div>
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">98</td>
+ <td class="forum-cat-item-posts">2796</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/6-2263-0-17">Среда, 02/12/2026, 05:40:59</a></div>
+ <a href="/6-2263-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/6-2263-1">Что за акция????</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostGuest">Olivermip</span></span>
+ 
+ </td>
+</tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/8">Полный Беспредел (нет правил)</a></DIV>
+ 
+ 
+ 
+ <div class="forum-cat-item-desc">нет правил</div>
+ 
+ 
+ <div class="sub-forums-wrapper">
+ <span class="sub-forums-label">Подфорумы:</span>
+ <span class="sub-forums">
+<div class="cpojer-links" style="display: inline !important;"> <a href="/27">Реклама</a></div>
+ </span>
+ </div>
+ 
+ 
+ <div class="forum-cat-item-moderators"><span>Модератор форума: </span><span><a href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD" class="forumModer">Админ</a>, <a href="https://anime-spaces.ru/index/8-0-MECKER" class="forumModer">MECKER</a></span></div>
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">191</td>
+ <td class="forum-cat-item-posts">3960</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/8-2117-0-17">Суббота, 05/12/2026, 11:17:44</a></div>
+ <a href="/8-2117-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/8-2117-1">Смотрели такое аниме?</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostGuest">LucasPried</span></span>
+ 
+ </td>
+</tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/26">Колекции артов и обоев</a></DIV>
+ 
+ 
+ 
+ <div class="forum-cat-item-desc">Кураторы форума: Averon21; weruqter; Аека; Averon2168.</div>
+ 
+ 
+ 
+ <div class="forum-cat-item-moderators"><span>Модератор форума: </span><span><a href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD" class="forumModer">Админ</a></span></div>
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">19</td>
+ <td class="forum-cat-item-posts">19</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/26-821-0-17">Четверг, 18/12/2025, 00:02:39</a></div>
+ <a href="/26-821-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/26-821-1">Аниме косплей в стиле Этти</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostUser">
+ <a class="lastPostUserLink" href="https://anime-spaces.ru/index/8-0-Bratan">Bratan</a></span></span>
+ 
+ </td>
+</tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/7">Обсуждаем аниме</a></DIV>
+ 
+ 
+ 
+ <div class="forum-cat-item-desc">естественно тема должна соотвествовать названию аниме</div>
+ 
+ 
+ 
+ <div class="forum-cat-item-moderators"><span>Модератор форума: </span><span><a href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD" class="forumModer">Админ</a></span></div>
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">4</td>
+ <td class="forum-cat-item-posts">83</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/7-543-0-17">Суббота, 20/12/2025, 01:34:54</a></div>
+ <a href="/7-543-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/7-543-1">Наркаманки</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostUser">
+ <a class="lastPostUserLink" href="https://anime-spaces.ru/index/8-0-Bratan">Bratan</a></span></span>
+ 
+ </td>
+</tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/15">Опросник</a></DIV>
+ 
+ 
+ 
+ <div class="forum-cat-item-desc">самые интересные опросы Блог ведет Averon21</div>
+ 
+ 
+ 
+ <div class="forum-cat-item-moderators"><span>Модератор форума: </span><span><a href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD" class="forumModer">Админ</a></span></div>
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">10</td>
+ <td class="forum-cat-item-posts">70</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/15-582-0-17">Четверг, 18/12/2025, 01:11:33</a></div>
+ <a href="/15-582-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/15-582-1">Как часто вы смотрите аниме?</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostUser">
+ <a class="lastPostUserLink" href="https://anime-spaces.ru/index/8-0-Bratan">Bratan</a></span></span>
+ 
+ </td>
+</tr></table></div></div><div class="gDivBottomLeft"></div><div class="gDivBottomCenter"></div><div class="gDivBottomRight"></div><br />
+<div class="gDivLeft"><div class="gDivRight">
+				<table border="0" width="100%" bgcolor="#FFFFFF" cellspacing="1" cellpadding="0" class="gTable forum-section-table"><tr><td class="gTableTop" colspan="5">
+<div style="float:right" class="gTopCornerRight"></div>
+<img alt="" style="margin:0;padding:0;vertical-align:middle;border:0;" src="https://anime-spaces.ru/333/fon/circle_four_icon_155658.svg" />
+<a class="catLink forum-title" href="/9">Корзина</a></td>
+</tr>
+<tr><td width="5%" class="gTableSubTop">&nbsp;</td><td class="gTableSubTop">Форум</td><td width="8%" class="gTableSubTop" align="center">Темы</td><td width="8%" class="gTableSubTop" align="center">Ответы</td><td width="30%" class="gTableSubTop">Обновления</td></tr><td class="forum-cat-item-main">
+ <div class="forum-cat-item-icon">
+ 
+ </div>
+ <div class="forum-cat-item-content">
+ <div class="cpojer-links" style="display: inline !important;"><a class="forum-cat-item-title" href="/10">Архив старых тем</a></DIV>
+ 
+ 
+ 
+ 
+ 
+ <div class="forum-cat-item-moderators"><span>Модератор форума: </span><span><a href="https://anime-spaces.ru/index/8-0-%D0%90%D0%B4%D0%BC%D0%B8%D0%BD" class="forumModer">Админ</a></span></div>
+ 
+ </div>
+ </td>
+ <td class="forum-cat-item-threads">11</td>
+ <td class="forum-cat-item-posts">454</td>
+ <td class="forum-cat-item-updates">
+ 
+ <span class="forum-cat-item-line">
+<div class="cpojer-links" style="display: inline !important;"> <a title="К последнему сообщению" href="/10-1269-0-17">Четверг, 05/10/2023, 23:24:41</a></div>
+ <a href="/10-1269-0-17-1" title="К первому непрочитанному сообщению"><svg class="first-unread-icon"><use
+ xlink:href="/.s/t/2301/icons/icons.svg#chevron_double_right_icon"></use></svg></a>
+ </span>
+ <span class="forum-cat-item-line">Тема:<div class="cpojer-links" style="display: inline !important;"> <a href="/10-1269-1">fh</a></div></span>
+ <span class="forum-cat-item-line">Сообщение от: <span
+ class="lastPostUser">
+ <a class="lastPostUserLink" href="https://anime-spaces.ru/index/8-0-Karua_Shuzen">Karua_Shuzen</a></span></span>
+ 
+ </td>
+</tr></table></div></div>
+		<div class="gDivBottomLeft"></div>
+		<div class="gDivBottomCenter"></div>
+		<div class="gDivBottomRight"></div>
+		<div align="right" class="funcBlock">[ <a class="funcLink" href="javascript:;" rel="nofollow" onclick="window.location.href='/0-0-0-30';return false;">Отметить все сообщения прочитанными</a> ]</div>
+		<br /><br /><br /><div class="gDivLeft"><div class="gDivRight"><table border="0" width="100%" cellspacing="1" cellpadding="0" class="gTable forum-additional-info">
+		<tr><td colspan="2" class="gTableTop"><div style="float:right" class="gTopCornerRight"></div><span class="forum-title">Дополнительная информация</span></td></tr>
+		<tr><td colspan="2" class="gTableSubTop">Посетители: <b>11</b> &nbsp;(участников - <b>0</b>, гостей - <b>11</b>)</td></tr>
+		<tr><td width="7%" align="center" class="gTableRight" style="padding:7px;"><img alt="" style="margin:0;padding:0;border:0;" title="Посетители" src="/forum-icon/icon/online.gif" /></td>
+		<td class="gTableBody1" style="padding:10px;"><div class="statsRecord">Рекорд посещаемости форума <b>622</b> зафиксирован Вторник, 21:33:39, 10/12/2024.</div> </td></tr>
+		<tr><td colspan="2" class="gTableSubTop">Статистика форума</td></tr>
+		<tr><td align="center" class="gTableRight" style="padding:7px;"><img alt="" style="margin:0;padding:0;border:0;" title="Статистика форума" src="/forum-icon/icon/stats.gif" /></td>
+		<td class="gTableBody1" style="padding:10px;">Всего создано <b>640</b> тем, в которые добавлено <b>10555</b> ответов.<br />Зарегистрировано <b>445</b> участников. Приветствуем нового участника <b><a href="https://anime-spaces.ru/index/8-0-kinomehanik" class="lastUserLink">kinomehanik</a></b>.</td>
+		</tr>
+		
+		<tr><td colspan="2" class="gTableSubTop">Поздравляем с Днем Рождения!</td></tr>
+		<tr>
+			<td align="center" class="gTableRight" style="padding:7px;"><img alt="" style="margin:0;padding:0;border:0;" title="Поздравляем с Днем Рождения!" src="/forum-icon/icon/birthday.gif" /></td>
+			<td class="gTableBody1" style="padding:10px;"><div class="birthdaysBlock"><a href="https://anime-spaces.ru/index/8-6811" class="userBirthdayLink">Grethell</a><span class="userAge">(36)</span></div></td></tr>
+		</table>
+		</div></div><div class="gDivBottomLeft"></div><div class="gDivBottomCenter"></div><div class="gDivBottomRight"></div></div>
+<img src="https://anime-spaces.ru/diz/apoL.gif" id="apoL" style="position:fixed;z-index:100;top:50%;margin-top:-10px;left:50%;margin-left:-80px;opacity:0;" /> 
+
+
+ </div></div>
+ </div>
+</div>
+<!--U1BFOOTER1Z--><footer class="footer">
+ <div class="container footer-container">
+ <div class="footer-left">
+ <div class="copy"><!-- <copy> -->Copyright ANIME-SPACES © 2026<!-- </copy> --></div>
+ <div class="ucoz-copy"><!-- Yandex.Metrika counter --><script src="//mc.yandex.ru/metrika/watch.js" type="text/javascript"></script><script type="text/javascript">try { var yaCounter1032095 = new Ya.Metrika({id:1032095,clickmap:true,trackLinks:true,webvisor:true});} catch(e) { }</script><noscript><div><img src="//mc.yandex.ru/watch/1032095" style="position:absolute; left:-9999px;" alt="" /></div></noscript><!-- /Yandex.Metrika counter --></div><br>
+ <b>Самозанятый Беляков Владимир Алексеевич ИНН: 643569328903</b><br>
+<!-- Yandex.Metrika informer -->
+<a href="https://metrika.yandex.ru/stat/?id=50719234&amp;from=informer" target="_blank" rel="nofollow">
+ <img src="https://informer.yandex.ru/informer/50719234/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
+ style="width:88px; height:31px; border:0;"
+ alt="Яндекс.Метрика"
+ title="Яндекс.Метрика: данные за сегодня (просмотры, визиты и уникальные посетители)"
+ class="ym-advanced-informer" data-cid="50719234" data-lang="ru"/>
+</a>
+<!-- /Yandex.Metrika informer -->
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+ (function(m,e,t,r,i,k,a){
+ m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+ m[i].l=1*new Date();
+ for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+ k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+ })(window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
+
+ ym(50719234, 'init', {webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/50719234" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+ <!--LiveInternet counter--><a href="https://www.liveinternet.ru/click"
+target="_blank"><img id="licntB2C7" width="88" height="31" style="border:0" 
+title="LiveInternet: показано число просмотров за 24 часа, посетителей за 24 часа и за сегодня"
+src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAIBTAA7"
+alt=""/></a><script>(function(d,s){d.getElementById("licntB2C7").src=
+"https://counter.yadro.ru/hit?t14.8;r"+escape(d.referrer)+
+((typeof(s)=="undefined")?"":";s"+s.width+"*"+s.height+"*"+
+(s.colorDepth?s.colorDepth:s.pixelDepth))+";u"+escape(d.URL)+
+";h"+escape(d.title.substring(0,150))+";"+Math.random()})
+(document,screen)</script><!--/LiveInternet-->
+ <!-- Код счётчика Vip-Monitoring.ru -->
+<iframe src="https://vip-monitoring.ru" width="1" height="1" frameborder="0"></iframe>
+<a href="https://vip-monitoring.ru/go/8"><img src="https://vip-monitoring.ru/image/8" alt="Vip-Monitoring.ru - Vip рейтинг сайтов" /></a>
+<!-- /Код счётчика Vip-Monitoring.ru -->
+<a href="https://oops-top.ru/go/641"><img src="https://oops-top.ru/image/641" alt="oops-top.ru"/></а>
+<script async src="https://dimlife.ru/wp-content/plugins/dimlife-stats/assets/counter.js" data-site="d346f52e856ac4a5e5b4c5adab54e7ce" data-endpoint="https://dimlife.ru/wp-json/dimlife-stats/v1/collect" data-domain="anime-spaces.ru" data-style="v3" data-theme="neon"></script>
+ <a href="https://webmaster.yandex.ru/siteinfo/?site=https://anime-spaces.ru"><img width="88" height="31" alt="" border="0" border-radius="8" src="https://yandex.ru/cycounter?https://anime-spaces.ru&theme=light&lang=ru"/></a>
+<script type="text/javascript" src="//anime-spaces.ru/rtr/1"></script>
+<a href="https://pr-cy.ru" target="_blank"><img src="https://s.pr-cy.ru/counters/anime-spaces.ru" width="88" height="31" alt="Анализ сайта" /></a>
+ 
+
+ </div>
+ <div class="footer-right">
+ <ul class="social-list footer-social-list">
+ <li>
+ <a class="social-list-link vk-link" href="https://vk.ru/animespaces" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="/.s/t/2301/icons/icons.svg#vk_icon"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link" href="https://ru.pinterest.com/averon2168/" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="https://anime-spaces.ru/333/social/svg/pinterest.svg"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link ok-link" href="https://ok.ru/group/54452790952060" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="/.s/t/2301/icons/icons.svg#ok_icon"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link tg-link" href="https://www.youtube.com/@anime-spaces7096" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="https://anime-spaces.ru/333/social/svg/youtube.svg"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link vk-link" href="https://www.twitch.tv/averon2168" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="https://anime-spaces.ru/333/social/svg/twitch_icon_146081.svg"></use>
+ </svg>
+ </a>
+ </li> 
+ </ul>
+ </div>
+ <div class="footer-right"> <p><strong><em style="font-family: &quot;Lucida Sans Unicode&quot;, &quot;Lucida Grande&quot;, sans-serif; font-size: 11px; color: rgb(255, 0, 0);"><img src="https://anime-spaces.ru/333/fon/freehttps://anime-spaces.ru/333/fon/free-icon-18-17467849.png-icon-18-17467849.png" alt="" width="300"><img src="&lt;img src=&quot;https://anime-spaces.ru/333/fon/free-icon-18-17467849.png&quot; alt=&quot;&quot; /&gt;" alt="" width="300"><img src="https://anime-spaces.ru/333/fon/free-icon-18-17467849.png" style="margin-top: 4px; float: left;">Сайт может содержать материалы порнографического характера<br> а также сцены насилия. Просьба если вам нет 18 лет,<br> покинуть сайт.</em></strong><br><br></p><ul>
+ <li> <A HREF="#nul" ONCLICK="window.open('https://anime-spaces.ru/index/policy','','Toolbar=1,Location=0,Directories=0,Status=0,Menubar=0,Scrollbars=0,Resizable=0,Width=750,Height=500'); " id="dobavlenietwo"><b>&#9733;&nbsp;Политика конфиденциальности&thinsp;&thinsp;&thinsp;&thinsp;</b></A></li>
+ <li> <A HREF="#nul" ONCLICK="window.open('https://anime-spaces.ru/index/pravila_okazanija_uslug_oferta/0-169','','Toolbar=1,Location=0,Directories=0,Status=0,Menubar=0,Scrollbars=0,Resizable=0,Width=750,Height=500'); " id="dobavlenietwo"><b>&#9733;&nbsp;Правила оказания услуг (оферта)</b></A></li>
+ <li> <A HREF="#nul" ONCLICK="window.open('https://anime-spaces.ru/index/agreement','','Toolbar=1,Location=0,Directories=0,Status=0,Menubar=0,Scrollbars=0,Resizable=0,Width=750,Height=500'); "id="dobavlenietwo"><b>&#9733;&nbsp;Пользовательское соглашение&emsp;</b></A></li>
+<li> <A HREF="#nul" ONCLICK="window.open('https://anime-spaces.ru/index/cookiepolicy','','Toolbar=1,Location=0,Directories=0,Status=0,Menubar=0,Scrollbars=0,Resizable=0,Width=750,Height=500'); "id="dobavlenietwo"><b>&#9733;&nbsp;Политика использования cookie&thinsp;&thinsp;&thinsp;</b></A></li>
+<li><A HREF='https://anime-spaces.ru/index/uslugi_i_ceny/0-170' id="dobavlenietwo"><b>&#9733;&nbsp;Услуги и цены&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</b></A></li>
+ <li><A HREF='https://anime-spaces.ru/regulation' id="dobavlenietwo"><b>&#9733;&nbsp;Правила сервиса&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</b></A></li>
+ <li><A HREF=' https://turki-city.ucoz.ru/index/kontakty/0-125' id="dobavlenietwo"><b>&#9733;&nbsp;Контакты&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</b></A></li>
+ <li><A HREF=' https://anime-spaces.ru/faq' id="dobavlenietwo"><b>&#9733;&nbsp;Помошь по сервису&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&thinsp;&thinsp;&thinsp;&thinsp;&thinsp;</b></A></li>
+ <li><A HREF=' https://turki-city.ucoz.ru/index/nashi_knopki/0-93' id="dobavlenietwo"><b>&#9733;&nbsp;Наши кнопки&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</b></A></li>
+ <li><A HREF=' https://anime-spaces.ru/index/nashi_partnery/0-145' id="dobavlenietwo"><b>&#9733;&nbsp;Наши партнеры&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</b></A></li>
+ <li><A HREF='https://anime-spaces.ru/index/o_nas/0-113' id="dobavlenietwo"><b> &#9733;&nbsp;О сервисе&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</b></A></li>
+</ul>
+ </div>
+</div>
+</footer>
+
+<script type="text/javascript">
+jQuery(function(){
+$("#Go_Top").hide().removeAttr("href");
+if ($(window).scrollTop()>="250") $("#Go_Top").fadeIn("slow")
+$(window).scroll(function(){
+if ($(window).scrollTop()<="250") $("#Go_Top").fadeOut("slow")
+else $("#Go_Top").fadeIn("slow")
+});
+
+$("#Go_Bottom").hide().removeAttr("href");
+if ($(window).scrollTop()<=$(document).height()-"999") $("#Go_Bottom").fadeIn("slow")
+$(window).scroll(function(){
+if ($(window).scrollTop()>=$(document).height()-"999") $("#Go_Bottom").fadeOut("slow")
+else $("#Go_Bottom").fadeIn("slow")
+});
+
+$("#Go_Top").click(function(){
+$("html, body").animate({scrollTop:0},"slow")
+})
+$("#Go_Bottom").click(function(){
+$("html, body").animate({scrollTop:$(document).height()},"slow")
+})
+});
+</script>
+
+<a style='position: fixed; bottom: 100px; right: 50px; cursor:pointer; display:none;'
+href='#' id='Go_Top'>
+<img src="https://anime-spaces.ru/333/knop/icons8-slide-up-50.png" title="Вверх">
+</a>
+<a style='position: fixed; bottom: 30px; right: 50px; cursor:pointer; display:none;'
+href='#' id='Go_Bottom'>
+<img src="https://anime-spaces.ru/333/knop/icons8-vniz-50.png" title="Вниз">
+</a>
+<a style='position: fixed; bottom: 100px; right: 50px; cursor:pointer; display:none;'
+href='#' id='Go_Top'>
+<img src="https://anime-spaces.ru/333/knop/icons8-slide-up-50.png" title="Вверх">
+</a>
+<a style='position: fixed; bottom: 30px; right: 50px; cursor:pointer; display:none;'
+href='#' id='Go_Bottom'>
+<img src="https://anime-spaces.ru/333/knop/icons8-vniz-50.png" title="Вниз">
+</a>
+
+<script type="text/javascript">
+var form_id = 2; // номер почтовой формы
+$.getScript("/js/report.js"); // путь к скрипту
+</script>
+
+adswap-a212c187d4<!--/U1BFOOTER1Z-->
+</div>
+
+<script src="https://anime-spaces.ru/.s/t/2301/main.js"></script>
+
+
+
+</body>
+</html>
+<!-- 0.05806 (s783) -->
