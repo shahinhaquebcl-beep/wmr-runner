@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Страница регистрации - ANIME-SPACES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/_st/my.css?v=20261216_171750" />
+
+	<link rel="stylesheet" href="/.s/src/base.min.css" />
+	<link rel="stylesheet" href="/.s/src/layer7.min.css" />
+
+	<script src="/.s/src/jquery-3.6.0.min.js"></script>
+	
+	<script src="/.s/src/uwnd.min.js"></script>
+<script>/* --- UCOZ-JS-INIT_CODE --- */
+var uwnd_scale = {w:1.35, h:1.25 };
+/* --- UCOZ-JS-END --- */</script>
+
+	<link rel="stylesheet" href="/.s/src/fancybox5/dist/css/fancybox5.min.css" />
+	<link rel="stylesheet" href="/.s/src/social3.css" />
+	<script async type="module" src="/.s/src/fancybox5/dist/js/chunks/uFancy-runtime.min.js"></script>
+	<script async type="module" src="/.s/src/fancybox5/dist/js/vendors/fancybox5.min.js"></script>
+	<script type="module" src="/.s/src/fancybox5/dist/js/uFancy.min.js"></script>
+	<script src="/.s/src/bottomInfo.min.js"></script>
+	<script src="/.s/src/calendarUtil.js"></script>
+	<script src="https://www.google.com/recaptcha/api.js?render=6Ld6FvYrAAAAANzpRyKqaorPO3dObyNvmYJjbLNP"></script>
+	<script>
+/* --- UCOZ-JS-DATA --- */
+window.uCoz = {"sign":{"230038":"Этот сайт использует файлы cookies для более комфортной работы пользователя. Продолжая просмотр страниц сайта, вы соглашаетесь с <a href=/index/cookiepolicy target=_blank >Политикой использования файлов cookies</a>.","5255":"Помощник","230039":"Согласиться","7287":"Перейти на страницу с фотографией."},"layerType":7,"bottomInfoData":[{"message":230038,"cookieKey":"cPolOk","class":"u-fixed-right","id":"cookiePolicy","button":230039}],"uLightboxType":2,"module":"index","site":{"domain":"anime-spaces.ru","id":"0turki-city","host":"turki-city.ucoz.ru"},"ssid":"734400050076702453374","language":"ru","country":"US"};
+/* --- UCOZ-JS-CODE --- */
+
+		function ava(t) {
+			window.ava1 && (ava1.innerHTML = t ? '(GIF, JPEG)' : '(www адрес)');
+			if (t == 1) {
+				document.adduser.avatar.disabled=true;
+				document.adduser.avatar.style.display='none';
+				document.adduser.avau.style.display='';
+				document.adduser.avau.disabled=false;
+			} else {
+				document.adduser.avau.disabled=true;
+				document.adduser.avau.style.display='none';
+				document.adduser.avatar.style.display='';
+				document.adduser.avatar.disabled=false;
+			}
+			!t && window.open('/index/7','Avatars','top=0,left=0,width=800,height=550');
+		}
+		var _y8M=''; function _dS(s) { var i;var r=""; var l=s.length-1; var k=s.substr(l,1); for (i=0; i<l; i++) { c=s.charCodeAt(i)-k;  if (c<32) { c=127-(32-c);} r+=String.fromCharCode(c); } return r;} _y8M=_dS('=joqvu!uzqf>#ijeefo#!obnf>#tpt#!wbmvf>#436985647#!0?1');
+
+		function localRegisterHandler( form, data = {} ) {
+			if ( Object.keys(data).length && form ) {
+				const secureToken = document.createElement('input')
+				Object.assign( secureToken, { type:'hidden', name:'g-recaptcha-response', value:data['g-recaptcha-response'] } )
+
+				form.appendChild( secureToken )
+			}
+
+			form.submit()
+
+			return false
+		}
+
+	function localAuthSecuredSubmit(event) {
+		event.preventDefault()
+		try { localAuthSetSubmitLoader(this) } catch(e) {}
+
+		grecaptcha.ready(() => {
+			grecaptcha.execute( '6Ld6FvYrAAAAANzpRyKqaorPO3dObyNvmYJjbLNP', { action:'submit' } )
+			.then(token => {
+				const data = { 'g-recaptcha-response':token }
+
+				if ( this.dataset.submitter ) {
+					eval( `${ this.dataset.submitter }.call( window, this, data )` )
+				} else {
+					_uPostForm(this, { type:'POST', url:'/index/', data })
+				}
+			})
+		})
+
+		return false
+	}
+
+	function bindlocalAuthSubmitHandler() {
+		const formElement = document.querySelector('form.local-auth')
+
+		formElement?.removeAttribute('onsubmit')
+		formElement?.addEventListener('submit', localAuthSecuredSubmit.bind( formElement ))
+	}
+
+	document.addEventListener('DOMContentLoaded', bindlocalAuthSubmitHandler)
+
+	function siteUserRegSecuredSubmit(event) {
+		event.preventDefault()
+		try { siteUserRegSetSubmitLoader(this) } catch(e) {}
+
+		grecaptcha.ready(() => {
+			grecaptcha.execute( '6Ld6FvYrAAAAANzpRyKqaorPO3dObyNvmYJjbLNP', { action:'submit' } )
+			.then(token => {
+				const data = { 'g-recaptcha-response':token }
+
+				if ( this.dataset.submitter ) {
+					eval( `${ this.dataset.submitter }.call( window, this, data )` )
+				} else {
+					_uPostForm(this, { type:'POST', url:'/index/', data })
+				}
+			})
+		})
+
+		return false
+	}
+
+	function bindsiteUserRegSubmitHandler() {
+		const formElement = document.querySelector('form.site-user-reg')
+
+		formElement?.removeAttribute('onsubmit')
+		formElement?.addEventListener('submit', siteUserRegSecuredSubmit.bind( formElement ))
+	}
+
+	document.addEventListener('DOMContentLoaded', bindsiteUserRegSubmitHandler)
+ function uSocialLogin(t) {
+			var params = {"vkontakte":{"width":790,"height":400},"yandex":{"width":870,"height":515}};
+			var ref = escape(location.protocol + '//' + ('anime-spaces.ru' || location.hostname) + location.pathname + ((location.hash ? ( location.search ? location.search + '&' : '?' ) + 'rnd=' + Date.now() + location.hash : ( location.search || '' ))));
+			window.open('/'+t+'?ref='+ref,'conwin','width='+params[t].width+',height='+params[t].height+',status=1,resizable=1,left='+parseInt((screen.availWidth/2)-(params[t].width/2))+',top='+parseInt((screen.availHeight/2)-(params[t].height/2)-20)+'screenX='+parseInt((screen.availWidth/2)-(params[t].width/2))+',screenY='+parseInt((screen.availHeight/2)-(params[t].height/2)-20));
+			return false;
+		}
+		function TelegramAuth(user){
+			user['a'] = 9; user['m'] = 'telegram';
+			_uPostForm('', {type: 'POST', url: '/index/sub', data: user});
+		}
+function loginPopupForm(params = {}) { new _uWnd('LF', ' ', -250, -100, { closeonesc:1, resize:1 }, { url:'/index/40' + (params.urlParams ? '?'+params.urlParams : '') }) }
+jQuery(function($) {
+				$('body').on("submit","form[name=adduser]", function() {
+					if (!$('#policy:checked').length) {
+						$("label[for=policy],label[for=policy] a").css({"cssText":"color: red !important"});
+						$("label[for=policy] a").css({"text-decoration":"underline"});
+						return false;
+					} else {
+						$("label[for=policy],label[for=policy] a").removeAttr('style');
+					}
+				});
+
+				$('body').on("change","#policy", function() {
+					$("label[for=policy],label[for=policy] a").removeAttr('style');
+					$("#siF20").prop("disabled", false);
+				});
+			});
+/* --- UCOZ-JS-END --- */
+</script>
+
+	<style>.UhideBlock{display:none; }</style>
+	<script type="text/javascript">new Image().src = "//counter.yadro.ru/hit;noadsru?r"+escape(document.referrer)+(screen&&";s"+screen.width+"*"+screen.height+"*"+(screen.colorDepth||screen.pixelDepth))+";u"+escape(document.URL)+";"+Date.now();</script><script type="text/javascript">if(['blog.anime-spaces.ru','anime-spaces.ru','forum.anime-spaces.ru','news.anime-spaces.ru','anime-spaces.ru','anime-spaces.ru'].indexOf(document.domain)<0)document.write('<meta http-equiv="refresh" content="0; url=https://anime-spaces.ru'+window.location.pathname+window.location.search+window.location.hash+'">');</script>
+</head>
+<body class="module-index">
+<div id="layout" class="layout register-layout">
+ <!--U1AHEADER1Z--><header class="header">
+ <div class="container header-container">
+ <div class="header-left">
+ 
+
+ <a class="logo-link" href="https://anime-spaces.ru/" title="Главная">
+ 
+ <span class="logo-slogan"><img src="https://anime-spaces.ru/fon/woter1.png" alt="" /></span>
+ </a>
+ <div class="main-menu menu-evolving">
+ <button class="header-mobile-button header-mobile-close js-mobile-menu-close">
+ <svg class="header-mobile-icon">
+ <use xlink:href="/.s/t/2301/icons/icons.svg#close_icon"></use>
+ </svg>
+ </button>
+ <div class="menubar">
+ <nav class="main-menu-nav" id="site_main_menu">
+ <div class="main-menu-container js-main-menu-container">
+ <div class="main-menu-scroll-area js-main-menu-scroll-area">
+ <!-- <sblock_nmenu> -->
+ 
+ 
+ 
+ <!-- <bc> --><div id="uNMenuDiv1" class="uMenuV"><ul class="uMenuRoot">
+<li><a  href="https://anime-spaces.ru/" ><span>Главная</span></a></li>
+<li class="uWithSubmenu"><a  href="https://anime-spaces.ru/online/fan_dab" ><span>Озвучка</span></a><ul>
+<li><a  href="https://anime-spaces.ru/fan_dab/drama" ><span>Драма</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/povsednev" ><span>Повседневность</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/roman" ><span>Романтика</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/komediya" ><span>Комедии</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/schkola" ><span>Школа</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/ecchi" ><span>Этти</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/mistika" ><span>Мистика</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/pricklyucheniya" ><span>Приключения</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/boewie_ickust" ><span>Боевые Искуства</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/fantasiya" ><span>Фантастика</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/uzasi" ><span>Ужасы</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/fantasy" ><span>Фентези</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/mecha" ><span>Меха</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/vampir" ><span>Вампиры</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/senen" ><span>Сёнен</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/triller" ><span>Триллер</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/parodiya" ><span>Пародия</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/sport" ><span>Спорт</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/sedse" ><span>Сёдзё</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/psi" ><span>Психология/Парапсихология</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/story" ><span>История</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/boewick" ><span>Боевик</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/dzesei" ><span>Дзёсей</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/seinen" ><span>Сейнен</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/war" ><span>Военные</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/garem" ><span>Гарем</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/detektiv" ><span>Детектив</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/issekayi" ><span>Иссекай</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/moe" ><span>Моэ</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/muzik" ><span>Музыкальные</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/dunchua" ><span>Дунхуа</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/kids" ><span>Для детей</span></a></li></ul></li>
+<li class="uWithSubmenu"><a  href="https://anime-spaces.ru/rus" ><span>Субтитры</span></a><ul>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/drama/24" ><span>Драма</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/povsednevnost/25" ><span>Повседневность</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/romantika/26" ><span>Романтика</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/komedija/27" ><span>Комедия</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/shkola/28" ><span>Школа</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/ehtti/29" ><span>Этти</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/mistika/30" ><span>Мистика</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/prikljuchenija/31" ><span>Приключения</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/boevye_iskustva/32" ><span>Боевые Искуства</span></a></li>
+<li><a class=" uMenuItemA" href="https://anime-spaces.ru/online/rus_sub/fantastika/33" ><span>Фантастика</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/uzhasy/34" ><span>Ужасы</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/fentezi/35" ><span>Фентези</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/mekha/36" ><span>Меха</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/vampiry/37" ><span>Вампиры</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/sjonehn/38" ><span>Сёнен</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/triller/39" ><span>Триллер</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/parodija/40" ><span>Пародия</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/sport/41" ><span>Спорт</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/sjondzjo/42" ><span>Сёдзё</span></a></li>
+<li><a class=" uMenuItemA" href="https://anime-spaces.ru/online/rus_sub/misterija/43" ><span>Психология/Парапсихология</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/istorija/56" ><span>История</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/boevik/60" ><span>Боевик</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/dzjosej/65" ><span>Дзёсей</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/sejnehn/67" ><span>Сейнен</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/voennye/70" ><span>Военные</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/garem/72" ><span>Гарем</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/detektiv/74" ><span>Детектив</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/isehkaj/76" ><span>Иссекай</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/moe" ><span>Моэ</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/muzik" ><span>Музыкальные</span></a></li>
+<li><a  href="https://anime-spaces.ru/fan_dab/dunchua" ><span>Дунхуа</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/rus_sub/skazka_dly_detei/55" ><span>Для детей</span></a></li></ul></li>
+<li><a  href="https://anime-spaces.ru/online/dopolnitelnye_kategorii/ongoingi/47" ><span>Онгоинги</span></a></li>
+<li class="uWithSubmenu"><a  href="https://anime-spaces.ru/" ><span>Дополнительно</span></a><ul>
+<li><a  href="https://anime-spaces.ru/online/dopolnitelnye_kategorii/ova/51" ><span>OVA</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/dopolnitelnye_kategorii/ona/81" ><span>ONA</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/dopolnitelnye_kategorii/web/84" ><span>Web</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/dopolnitelnye_kategorii/filmy/52" ><span>Фильмы</span></a></li>
+<li><a  href="https://anime-spaces.ru/online/dopolnitelnye_kategorii/specvypuski/49" ><span>Спецвыпуски</span></a></li></ul></li>
+<li><a  href="https://anime-spaces.ru/Download" ><span>ЗАГРУЗКИ</span></a></li>
+<li><a  href="https://forum.anime-spaces.ru/" ><span>Форум</span></a></li>
+<li><a  href="https://anime-spaces.ru/video/" ><span>Видео</span></a></li>
+<li><a  href="https://blog.anime-spaces.ru/" ><span>Блог</span></a></li>
+<li><a  href="https://anime-spaces.ru/gallery/" ><span>Галерея</span></a></li>
+<li><a  href="https://news.anime-spaces.ru/" ><span>Новости сервиса</span></a></li>
+<li><a  href="/index/novogodnjaja_akcija/0-172" ><span>Новогодняя Акция!</span></a></li></ul></div><!-- </bc> -->
+ 
+
+ 
+ 
+ 
+<!-- </sblock_nmenu> -->
+ </div>
+ </div>
+ </nav>
+ <div class="menubar-block">
+ <div class="user-box ">
+ 
+ <div class="user-box-links">
+ 
+ <a class="user-box-link" title="Вход" href="javascript:;" rel="nofollow" onclick="loginPopupForm(); return false;"><!--<s3087>-->Вход<!--</s>--></a>|<a class="user-box-link" title="Регистрация" href="/index/3"><!--<s3089>-->Регистрация<!--</s>--></a>
+ 
+
+
+ </div>
+ </div>
+ </div>
+ <div class="menubar-block menu-social-block">
+ <p class="menu-social-title">Find us on social media</p>
+ <ul class="social-list menu-social-list">
+ <li>
+ <a class="social-list-link vk-link" href="https://vk.ru/animespaces" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="/.s/t/2301/icons/icons.svg#vk_icon"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link fb-link" href="https://ru.pinterest.com/averon2168/" target="_blank">
+ <svg class="social-list-icon">
+<use xlink:href="https://anime-spaces.ru/333/social/svg/pinterest.svg"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link ok-link" href="https://ok.ru/group/54452790952060" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="/.s/t/2301/icons/icons.svg#ok_icon"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link tg-link" href="https://www.youtube.com/@anime-spaces7096" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="https://anime-spaces.ru/333/social/svg/youtube.svg"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link vk-link" href="https://www.twitch.tv/averon2168" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="https://anime-spaces.ru/333/social/svg/twitch_icon_146081.svg"></use>
+ </svg>
+ </a>
+ </li> 
+ </ul>
+ </div>
+ </div>
+ </div>
+ </div>
+ 
+ 
+ <div class="header-right">
+ 
+
+
+ 
+ <div class="header-auth-block">
+ 
+ <svg class="svg-icon">
+ <use xlink:href="/.s/t/2301/icons/icons.svg#user_icon"></use>
+ </svg>
+ <div class="auth-links">
+ 
+ <a title="Вход" href="javascript:;" rel="nofollow" onclick="loginPopupForm(); return false;"><!--<s3087>-->Вход<!--</s>--></a> | <a title="Регистрация" href="/index/3"><!--<s3089>-->Регистрация<!--</s>--></a>
+ 
+ </div>
+ </div>
+ 
+ 
+ <div class="header-right"> 
+ <div class="sidebar-block-content sidebar-search-content">
+
+		<div class="searchForm">
+			<form onsubmit="this.sfSbm.disabled=true" method="get" style="margin:0" action="/search/">
+				<div align="center" class="schQuery">
+					<input type="text" name="q" maxlength="30" size="20" class="queryField" />
+				</div>
+				<div align="center" class="schBtn">
+					<input type="submit" class="searchSbmFl" name="sfSbm" value="Найти" />
+				</div>
+				<input type="hidden" name="t" value="0">
+			</form>
+		</div>
+ <svg class="svg-icon search-form-icon"><use xlink:href="/.s/t/2301/icons/icons.svg#search_icon"></use></svg>
+ </div>
+  
+
+ 
+
+ <button class="header-mobile-button js-mobile-menu-btn">
+ <svg class="header-mobile-icon"><use xlink:href="/.s/t/2301/icons/icons.svg#hamburger_icon"></use></svg>
+ </button>
+
+ </div>
+ </div>
+
+ </header>
+
+<header class="header-vic">
+ 
+<div class="container header-container">
+ <div class="header-right"><CENTER><a href="https://anime-spaces.ru/index/novogodnjaja_akcija/0-172" id="dobavlenietwow" >НОВОГОДНЯЯ АКЦИЯ!!!</a></CENTER> <script src="//megatimer.ru/get/e5c0103f98b5af6c5bcd5cd36d7fe2c7.js"></script></div>
+<hr></div>
+ <div class="container header-container">
+ <div id="slot_371635"><script src="https://linkslot.ru/bancode_new.php?id=371635" async></script></div>
+ <div id="slot_364936"><script src="https://linkslot.ru/bancode_new.php?id=364936" async></script></div>
+ <div id="slot_364941"><script src="https://linkslot.ru/bancode_new.php?id=364941" async></script></div>
+</header>
+ <div class="b-page_newyear">
+
+ <div class="b-page__content">
+
+ <i class="b-head-decor">
+
+ <i class="b-head-decor__inner b-head-decor__inner_n1">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="0"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="7"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="8"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ <i class="b-head-decor__inner b-head-decor__inner_n2">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="9"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="10"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="11"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="12"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="13"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="14"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="15"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="16"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="17"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ <i class="b-head-decor__inner b-head-decor__inner_n3">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="18"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="19"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="20"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="21"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="22"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="23"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="24"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="25"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="26"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ <i class="b-head-decor__inner b-head-decor__inner_n4">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="27"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="28"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="29"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="30"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="31"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="32"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="33"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="34"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="35"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ <i class="b-head-decor__inner b-head-decor__inner_n5">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="0"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="7"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="8"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ <i class="b-head-decor__inner b-head-decor__inner_n6">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="9"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="10"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="11"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="12"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="13"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="14"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="15"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="16"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="17"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ <i class="b-head-decor__inner b-head-decor__inner_n7">
+
+ <div class="b-ball b-ball_n1 b-ball_bounce" data-note="18"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n2 b-ball_bounce" data-note="19"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n3 b-ball_bounce" data-note="20"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n4 b-ball_bounce" data-note="21"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n5 b-ball_bounce" data-note="22"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n6 b-ball_bounce" data-note="23"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n7 b-ball_bounce" data-note="24"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n8 b-ball_bounce" data-note="25"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_n9 b-ball_bounce" data-note="26"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i1"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i2"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i3"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i4"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i5"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ <div class="b-ball b-ball_i6"><div class="b-ball__right"></div><div class="b-ball__i"></div></div>
+
+ </i>
+
+ </i>
+
+ </div>
+
+ </div>
+
+ <link rel="stylesheet" href="https://anime-spaces.ru/333/ng/ng.css">
+
+ <script src="https://www.expertplus.ru/UserFiles/Image/content/new_year/yandex-balls/script.js" defer></script><!--/U1AHEADER1Z-->
+
+ 
+ <div class="main">
+ <div class="container main-container">
+ 
+ <!-- <middle> -->
+ <div class="tpl-content">
+ 
+ 
+ <div class="index-page-content"><div class="sidebar-block"><!-- <body> --><div class="register-form-wrapper">
+		<form method="post" action="/index/" enctype="multipart/form-data" name="adduser" onsubmit="try {return checksubmit(this);} catch(e) {} this.sbm.disabled=true" class="site-user-reg" data-submitter="localRegisterHandler">
+			<input type="hidden" name="jkd498" value="1">
+			<input type="hidden" name="act" value="b3eefc267a55ceaedab315f784a542dfb23d06f2c67c" />
+			<input type="hidden" name="ssid" value="734400050076702453374" />
+			<input type="hidden" name="jkd428" value="1">
+			<script>document.write(_y8M)</script>
+<table border="0" cellspacing="1" cellpadding="2" width="100%" class="manTable" id="siM633">
+
+
+<tr id="siM42"><td class="manTd1" width="35%" id="siM43">Псевдоним (Логин) <font color="red" class="manStar">*</font>:</td><td class="manTd2" id="siM44"><input type="text" id="siF13" class="manFlLogin" name="user" value="" size="20" style="width:100%" maxlength="25" /></td></tr><tr><td height="10" class="manTdSep" colspan="2"><hr class="manHr" /></td></tr>
+
+ 
+<tr id="siM45"><td class="manTd1" id="siM46">Пароль <font color="red" class="manStar">*</font>:</td><td class="manTd2" id="siM47"><input type="password" id="siF14" class="manFlPassw" name="password" size="20" style="width:100%" maxlength="32" /></td></tr>
+
+
+<tr id="siM48"><td class="manTd1" id="siM49">Пароль еще раз <font color="red" class="manStar">*</font>:</td><td class="manTd2" id="siM50"><input type="password" id="siF15" class="manFlPassw1" name="password1" size="20" style="width:100%" maxlength="32" /></td></tr><tr><td height="10" class="manTdSep" colspan="2"><hr class="manHr" /></td></tr>
+
+
+
+<tr id="siM51"><td class="manTd1" id="siM52">Ф.И.О. <font color="red" class="manStar">*</font>:</td><td class="manTd2" id="siM53"><input type="text" id="siF16" class="manFlaName" name="name" size="20" style="width:100%;" value="" maxlength="35" /></td></tr><tr><td height="10" class="manTdSep" colspan="2"><hr class="manHr" /></td></tr>
+
+
+<tr id="siM54"><td class="manTd1" id="siM55">Электронная почта <font color="red" class="manStar">*</font>:</td><td class="manTd2" id="siM56"><input type="text" id="siF17" class="manFlaEmail" name="email" size="20" style="width:100%;" value="" maxlength="50" onchange="_uWnd.alert('Проверьте правильность вашего email адреса, на этот адрес будет выслано письмо с кодом подтверждения. Если не подтвердить email, то любая активность, для которой используется электронная почта, будет заблокирована для вас.','',{w:300,h:100,tm:8000});" /></td></tr><tr><td height="10" class="manTdSep" colspan="2"><hr class="manHr" /></td></tr>
+
+
+
+<tr id="siM67"><td class="manTd1" id="siM67">Политика конфиденциальности <font color="red" class="manStar">*</font>:</td><td class="manTd2" id="siM66"><input id="policy" type="checkbox" name="policy" value="1"> <label for="policy"><a href="/index/policy" rel="nofollow" target=_blank >Согласен с политикой конфиденциальности сайта</a></label></td></tr><tr><td height="10" class="manTdSep" colspan="2"><hr class="manHr" /></td></tr>
+
+
+ 
+ <tr id="siM67"><td class="manTd1" id="siM67">Подписаться на рассылку:</td><td class="manTd2" id="siM66"> <script>function checkall(t) {if (t.checked) {for (i=0; i<document.adduser.mmcid.length; i++) {if (document.adduser.mmcid[i].value != 0) {document.adduser.mmcid[i].checked=true;}}} else {for (i=0; i<document.adduser.mmcid.length; i++) {document.adduser.mmcid[i].checked=false;}}}</script>
+				<table border="0" cellspacing="1" cellpadding="2" width="100%"><tr><td style="width:50%"><input id="c1" type="checkbox" name="mmcid" value="1"  /> <label for="c1">обновления сайта</label></td><td style="width:50%"><input id="c2" type="checkbox" name="mmcid" value="2"  /> <label for="c2">Рекламные предложения</label></td></tr><tr><td style="width:50%"><input id="c0" type="checkbox" name="mmcid" value="0" onclick="checkall(this);" /> <label for="c0"><u>Подписаться на все!</u></label></td></tr></table></td></tr><tr><td height="10" class="manTdSep" colspan="2"><hr class="manHr" /></td></tr>
+
+ 
+
+
+<tr id="siM64"><td class="manTdBut" colspan="2" align="center" id="siM65"><input class="manFlSbm" id="siF20" type="submit" name="sbm" value="Регистрация" /></td></tr>
+</table>
+			<input type="hidden" name="a" value="4" />
+			<input type="hidden" name="s" value="0" />
+		</form>
+		..</div><!-- </body> --></div></div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ </div>
+ 
+ <aside id="sidebar" class="sidebar">
+ <div class="sidebar-container">
+ 
+ <!--U1CLEFTER1Z--><!-- <block9274> -->
+<div class="sidebar-block"> <div class="inner"> <h3 class="sidebar-block-title"><!-- <bt> -->РЕКЛАМА<!-- </bt> --></h3>
+<div class="sidebar-block-content"><!-- <bc> -->
+<script src="https://adlinkpro.ru/api/ad_serve.php?site=12&type=text"></script>
+ <center><div class="cpojer-links" style="font-size: 10pt; display: inline !important;"><a href="https://linkslot.ru/link?id=371421" target="_blank" rel="noopener"><b>Разместить ссылку здесь за <i><span style="color: rgb(255, 229, 153);"><span id="linprice_371421"></span></span></i> руб.</b></a></div><div id="slot_371421" style="margin: 10px 0;"><script src="https://linkslot.ru/lincode_new.php?id=371421" async></script></div><div class="cpojer-links" style="font-size: 10pt; display: inline !important;"><a href="https://linkslot.ru/?ref=averon21" target="_blank" rel="noopener"><b>Поставить к себе на сайт</b></a></div></center>
+<!-- </bc> --></div>
+ </div>
+ </div>
+<div class="sidebar-block"> <div class="inner"> <h3 class="sidebar-block-title"><!-- <bt> -->ПОЛЕЗНОЕ<!-- </bt> --></h3>
+<div class="sidebar-block-content"><!-- <bc> -->
+ <a href="https://forum.anime-spaces.ru/8-2117" id="dobavlenietwow">&#9658ОБСУЖДАЮТ НА ФОРУМЕ</a> <BR>
+ <a href="https://anime-spaces.ru/subscriptions" id="dobavlenietwow" >&#9658МАГАЗИН ПОДПИСОК</a><br>
+ <a href="https://forum.anime-spaces.ru/41-2254-1" id="dobavlenietwow" >&#9658Голосование за новый фон сайта</a><br>
+ <a href="https://anime-spaces.ru/homefeed" id="dobavlenietwow">&#9658ЛЕНТА ОБНОВЛЕНИЙ САЙТА</a><br>
+ <a href="https://anime-spaces.ru/zarabotok" id="dobavlenietwow">&#9658ЗАРАБОТОК У НАС</a><br>
+ <a href="https://anime-spaces.ru/gb" id="dobavlenietwow">&#9658ОСТАВИТЬ ОТЗЫВ</a><br>
+ <a href="https://anime-spaces.ru/regulation" id="dobavlenietwow">&#9658ПРАВИЛА СЕРВИСА</a><br>
+ <a href="https://anime-spaces.ru/feedback" id="dobavlenietwow">&#9658ОБРАТНАЯ СВЯЗЬ</a>
+ 
+ <!-- </bc> --></div>
+ </div>
+ </div>
+
+<div class="sidebar-block">
+ <div class="inner">
+ <h3 class="sidebar-block-title"><!-- <bt> -->Последние новости<!-- </bt> --></h3>
+ <div class="sidebar-block-content"><!-- <bc> --><div name="newscontainer" id="newscontainer"><h5><span class="bold" style="background-color:#aa00ff; background-image: url(http://www.play-fifa.ru/images/orange-bg2.gif); font-size:9px; color:white; padding:2px 2px 1px 2px; margin-right: 1px;"><b><font style="vertical-align: inherit;"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">26/11/2026[19:26:00]</font></font></font></font></font></font></b></span> <br><a href="https://news.anime-spaces.ru/anons_versii_sajta_6_2_build_667/2026-11-26-227" id="dobavlenietwo">"Анонс версии сайта 6.2 Build 667"</a></div></h5></div><div name="newscontainer" id="newscontainer"><h5><span class="bold" style="background-color:#aa00ff; background-image: url(http://www.play-fifa.ru/images/orange-bg2.gif); font-size:9px; color:white; padding:2px 2px 1px 2px; margin-right: 1px;"><b><font style="vertical-align: inherit;"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">21/11/2026[21:17:33]</font></font></font></font></font></font></b></span> <br><a href="https://news.anime-spaces.ru/podgotovka_k_anonsu_versii_6_2_anons_modulja_zagruzki/2026-11-21-225" id="dobavlenietwo">"Подготовка к анонсу версии 6.2 (Анонс модуля "Загрузки")"</a></div></h5></div><!-- </bc> --></div>
+ <div class="sidebar-block"> <div class="inner"> <h3 class="sidebar-block-title"><!-- <bt> -->Статистика<!-- </bt> --></h3>
+<div class="sidebar-block-content"><!-- <bc> --><div class="tOnline" id="onl1">Онлайн всего: <b>9</b></div> <div class="gOnline" id="onl2">Гостей: <b>9</b></div> <div class="uOnline" id="onl3">Пользователей: <b>0</b></div><hr>Нас сегодня посетили:<br><hr> 
+ Сейчас онлайн:<br> <div class="cpojer-links" style="font-size: 10pt; display: inline !important;"></div><hr><div style="text-align: center;"><b>Зарегистрировано на сайте:</b></div><div style="text-align: center;"><br></div><div style="text-align: center;">Всего: <b>442</b></div><div style="text-align: center;">Новых вчера: <b>1</b></div><div style="text-align: center;">Новых сегодня: <b>0</b></div><div style="text-align: center;">Новых за неделю: <b>4</b></div><div style="text-align: center;">Новых за месяц: <b>28</b></div> <b><div style="text-align: center;"><b>Из них:</b></div></b><div style="text-align: center;"><span style="color: rgb(199, 21, 133);">Пользователей <b style="">373</b></span></div>   <font color="#6b8e23"><div style="text-align: center;">Постоянные: <b>26</b></div></font><div style="text-align: center;"><span style="color: rgb(30, 144, 255);">Проверенных: </span><b style="color: rgb(30, 144, 255);">9</b></div>   <div style="text-align: center;"><span style="color: rgb(0, 0, 128);">Модераторов: <b style="">4</b></span></div><div style="text-align: center;"><span style="color: rgb(139, 69, 19);">Админов: <b style="">3</b></span></div>  <font color="#ffa500"><div style="text-align: center;">V.I.P: <b>6</b></div></font><div style="text-align: center;"><span style="color: rgb(250, 69, 103);">V.I.P MAX: </span><b style="color: rgb(250, 69, 103);">10</b></div><div style="text-align: center;"><span style="color: rgb(128, 128, 0);"><span style="">СУПЕР&nbsp;</span><b style="">3</b></span></div>  <font color="#ff0000"><div style="text-align: center;">Заблокированых <b>0</b></div></font>
+ <!-- </bc> --></div>
+ </div>
+ </div>
+ <div class="sidebar-block"> <div class="inner"> <h3 class="sidebar-block-title"><!-- <bt> -->Новые пользователи<!-- </bt> --></h3>
+<div class="sidebar-block-content"><!-- <bc> --><div class="profile-row-content"><div class="profile-label"><li style="text-align: left;"><span style="font-size: 12pt;"><img src="https://anime-spaces.ru/forum-icon/stata/userworkerboss.ico"></span><div class="cpojer-links" style="font-size: 12pt; display: inline !important;"><a href="/index/8-7108" id="dobavlenietwo"><b>kinomehanik</b></a></div></li></div></div><div class="profile-row-content"><div class="profile-label"><li style="text-align: left;"><span style="font-size: 12pt;"><img src="https://anime-spaces.ru/forum-icon/stata/userworkerboss.ico"></span><div class="cpojer-links" style="font-size: 12pt; display: inline !important;"><a href="/index/8-7107" id="dobavlenietwo"><b>tyqy</b></a></div></li></div></div><div class="profile-row-content"><div class="profile-label"><li style="text-align: left;"><span style="font-size: 12pt;"><img src="http://anime-spaces.ru/forum-icon/stata/icon-woman.png"></span><div class="cpojer-links" style="font-size: 12pt; display: inline !important;"><a href="/index/8-7106" id="dobavlenietwo"><b>Mariagemarina</b></a></div></li></div></div><div class="profile-row-content"><div class="profile-label"><li style="text-align: left;"><span style="font-size: 12pt;"><img src="https://anime-spaces.ru/forum-icon/stata/userworkerboss.ico"></span><div class="cpojer-links" style="font-size: 12pt; display: inline !important;"><a href="/index/8-7105" id="dobavlenietwo"><b>RomanVIAl</b></a></div></li></div></div><div class="profile-row-content"><div class="profile-label"><li style="text-align: left;"><span style="font-size: 12pt;"><img src="https://anime-spaces.ru/forum-icon/stata/userworkerboss.ico"></span><div class="cpojer-links" style="font-size: 12pt; display: inline !important;"><a href="/index/8-7104" id="dobavlenietwo"><b>мира</b></a></div></li></div></div>
+ <!-- </bc> --></div>
+ </div>
+ </div>
+</div>
+</div>
+<!-- </block9274> -->
+
+
+<!-- <block7210> -->
+
+ <div class="inner">
+ 
+ <div class="sidebar-block-content"><!-- <bc> --><center><table>
+ 
+ <tr>
+<td><div id="slot_367748"><script src="https://linkslot.ru/bancode_new.php?id=367748" async></script></div></td>
+ <td><div id="slot_367747"><script src="https://linkslot.ru/bancode_new.php?id=367747" async></script></div></td>
+ <td><div class="sidebar-block"><a href="https://linkslot.ru/link?id=364940" target="_blank" rel="noopener"><span style="background-color: rgb(67, 67, 67);">Разместить ссылку здесь за <span id="linprice_364940"></span> руб.</span></a><span style="background-color: rgb(67, 67, 67);"><div id="slot_364940" style="margin: 10px 0;"><script src="https://linkslot.ru/lincode_new.php?id=364940" async></script></div></span><a href="https://linkslot.ru/?ref=averon21" target="_blank" rel="noopener"><span style="background-color: rgb(67, 67, 67);">Поставить к себе на сайт</span></a></div></center>
+</td>
+<td><div id="slot_367750"><script src="https://linkslot.ru/bancode_new.php?id=367750" async></script></div></td>
+<td><div id="slot_367749"><script src="https://linkslot.ru/bancode_new.php?id=367749" async></script></div></td>
+ </tr>
+</table></center><!-- </bc> --></div>
+ </div>
+<script src="https://adlinkpro.ru/api/ad_serve.php?site=12&type=banner"></script>
+ 
+<!-- </block7210> --><!--/U1CLEFTER1Z-->
+ </div>
+ </aside>
+ 
+ <!-- </middle> -->
+ 
+ </div>
+</div>
+<!--U1BFOOTER1Z--><footer class="footer">
+ <div class="container footer-container">
+ <div class="footer-left">
+ <div class="copy"><!-- <copy> -->Copyright ANIME-SPACES © 2026<!-- </copy> --></div>
+ <div class="ucoz-copy"><!-- Yandex.Metrika counter --><script src="//mc.yandex.ru/metrika/watch.js" type="text/javascript"></script><script type="text/javascript">try { var yaCounter1032095 = new Ya.Metrika({id:1032095,clickmap:true,trackLinks:true,webvisor:true});} catch(e) { }</script><noscript><div><img src="//mc.yandex.ru/watch/1032095" style="position:absolute; left:-9999px;" alt="" /></div></noscript><!-- /Yandex.Metrika counter --></div><br>
+ <b>Самозанятый Беляков Владимир Алексеевич ИНН: 643569328903</b><br>
+<!-- Yandex.Metrika informer -->
+<a href="https://metrika.yandex.ru/stat/?id=50719234&amp;from=informer" target="_blank" rel="nofollow">
+ <img src="https://informer.yandex.ru/informer/50719234/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
+ style="width:88px; height:31px; border:0;"
+ alt="Яндекс.Метрика"
+ title="Яндекс.Метрика: данные за сегодня (просмотры, визиты и уникальные посетители)"
+ class="ym-advanced-informer" data-cid="50719234" data-lang="ru"/>
+</a>
+<!-- /Yandex.Metrika informer -->
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+ (function(m,e,t,r,i,k,a){
+ m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+ m[i].l=1*new Date();
+ for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+ k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+ })(window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
+
+ ym(50719234, 'init', {webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/50719234" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+ <!--LiveInternet counter--><a href="https://www.liveinternet.ru/click"
+target="_blank"><img id="licntB2C7" width="88" height="31" style="border:0" 
+title="LiveInternet: показано число просмотров за 24 часа, посетителей за 24 часа и за сегодня"
+src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAIBTAA7"
+alt=""/></a><script>(function(d,s){d.getElementById("licntB2C7").src=
+"https://counter.yadro.ru/hit?t14.8;r"+escape(d.referrer)+
+((typeof(s)=="undefined")?"":";s"+s.width+"*"+s.height+"*"+
+(s.colorDepth?s.colorDepth:s.pixelDepth))+";u"+escape(d.URL)+
+";h"+escape(d.title.substring(0,150))+";"+Math.random()})
+(document,screen)</script><!--/LiveInternet-->
+ <!-- Код счётчика Vip-Monitoring.ru -->
+<iframe src="https://vip-monitoring.ru" width="1" height="1" frameborder="0"></iframe>
+<a href="https://vip-monitoring.ru/go/8"><img src="https://vip-monitoring.ru/image/8" alt="Vip-Monitoring.ru - Vip рейтинг сайтов" /></a>
+<!-- /Код счётчика Vip-Monitoring.ru -->
+<a href="https://oops-top.ru/go/641"><img src="https://oops-top.ru/image/641" alt="oops-top.ru"/></а>
+<script async src="https://dimlife.ru/wp-content/plugins/dimlife-stats/assets/counter.js" data-site="d346f52e856ac4a5e5b4c5adab54e7ce" data-endpoint="https://dimlife.ru/wp-json/dimlife-stats/v1/collect" data-domain="anime-spaces.ru" data-style="v3" data-theme="neon"></script>
+ <a href="https://webmaster.yandex.ru/siteinfo/?site=https://anime-spaces.ru"><img width="88" height="31" alt="" border="0" border-radius="8" src="https://yandex.ru/cycounter?https://anime-spaces.ru&theme=light&lang=ru"/></a>
+<script type="text/javascript" src="//anime-spaces.ru/rtr/1"></script>
+<a href="https://pr-cy.ru" target="_blank"><img src="https://s.pr-cy.ru/counters/anime-spaces.ru" width="88" height="31" alt="Анализ сайта" /></a>
+ 
+
+ </div>
+ <div class="footer-right">
+ <ul class="social-list footer-social-list">
+ <li>
+ <a class="social-list-link vk-link" href="https://vk.ru/animespaces" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="/.s/t/2301/icons/icons.svg#vk_icon"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link" href="https://ru.pinterest.com/averon2168/" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="https://anime-spaces.ru/333/social/svg/pinterest.svg"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link ok-link" href="https://ok.ru/group/54452790952060" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="/.s/t/2301/icons/icons.svg#ok_icon"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link tg-link" href="https://www.youtube.com/@anime-spaces7096" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="https://anime-spaces.ru/333/social/svg/youtube.svg"></use>
+ </svg>
+ </a>
+ </li>
+ <li>
+ <a class="social-list-link vk-link" href="https://www.twitch.tv/averon2168" target="_blank">
+ <svg class="social-list-icon">
+ <use xlink:href="https://anime-spaces.ru/333/social/svg/twitch_icon_146081.svg"></use>
+ </svg>
+ </a>
+ </li> 
+ </ul>
+ </div>
+ <div class="footer-right"> <p><strong><em style="font-family: &quot;Lucida Sans Unicode&quot;, &quot;Lucida Grande&quot;, sans-serif; font-size: 11px; color: rgb(255, 0, 0);"><img src="https://anime-spaces.ru/333/fon/freehttps://anime-spaces.ru/333/fon/free-icon-18-17467849.png-icon-18-17467849.png" alt="" width="300"><img src="&lt;img src=&quot;https://anime-spaces.ru/333/fon/free-icon-18-17467849.png&quot; alt=&quot;&quot; /&gt;" alt="" width="300"><img src="https://anime-spaces.ru/333/fon/free-icon-18-17467849.png" style="margin-top: 4px; float: left;">Сайт может содержать материалы порнографического характера<br> а также сцены насилия. Просьба если вам нет 18 лет,<br> покинуть сайт.</em></strong><br><br></p><ul>
+ <li> <A HREF="#nul" ONCLICK="window.open('https://anime-spaces.ru/index/policy','','Toolbar=1,Location=0,Directories=0,Status=0,Menubar=0,Scrollbars=0,Resizable=0,Width=750,Height=500'); " id="dobavlenietwo"><b>&#9733;&nbsp;Политика конфиденциальности&thinsp;&thinsp;&thinsp;&thinsp;</b></A></li>
+ <li> <A HREF="#nul" ONCLICK="window.open('https://anime-spaces.ru/index/pravila_okazanija_uslug_oferta/0-169','','Toolbar=1,Location=0,Directories=0,Status=0,Menubar=0,Scrollbars=0,Resizable=0,Width=750,Height=500'); " id="dobavlenietwo"><b>&#9733;&nbsp;Правила оказания услуг (оферта)</b></A></li>
+ <li> <A HREF="#nul" ONCLICK="window.open('https://anime-spaces.ru/index/agreement','','Toolbar=1,Location=0,Directories=0,Status=0,Menubar=0,Scrollbars=0,Resizable=0,Width=750,Height=500'); "id="dobavlenietwo"><b>&#9733;&nbsp;Пользовательское соглашение&emsp;</b></A></li>
+<li> <A HREF="#nul" ONCLICK="window.open('https://anime-spaces.ru/index/cookiepolicy','','Toolbar=1,Location=0,Directories=0,Status=0,Menubar=0,Scrollbars=0,Resizable=0,Width=750,Height=500'); "id="dobavlenietwo"><b>&#9733;&nbsp;Политика использования cookie&thinsp;&thinsp;&thinsp;</b></A></li>
+<li><A HREF='https://anime-spaces.ru/index/uslugi_i_ceny/0-170' id="dobavlenietwo"><b>&#9733;&nbsp;Услуги и цены&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</b></A></li>
+ <li><A HREF='https://anime-spaces.ru/regulation' id="dobavlenietwo"><b>&#9733;&nbsp;Правила сервиса&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</b></A></li>
+ <li><A HREF=' https://turki-city.ucoz.ru/index/kontakty/0-125' id="dobavlenietwo"><b>&#9733;&nbsp;Контакты&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</b></A></li>
+ <li><A HREF=' https://anime-spaces.ru/faq' id="dobavlenietwo"><b>&#9733;&nbsp;Помошь по сервису&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&thinsp;&thinsp;&thinsp;&thinsp;&thinsp;</b></A></li>
+ <li><A HREF=' https://turki-city.ucoz.ru/index/nashi_knopki/0-93' id="dobavlenietwo"><b>&#9733;&nbsp;Наши кнопки&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</b></A></li>
+ <li><A HREF=' https://anime-spaces.ru/index/nashi_partnery/0-145' id="dobavlenietwo"><b>&#9733;&nbsp;Наши партнеры&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</b></A></li>
+ <li><A HREF='https://anime-spaces.ru/index/o_nas/0-113' id="dobavlenietwo"><b> &#9733;&nbsp;О сервисе&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</b></A></li>
+</ul>
+ </div>
+</div>
+</footer>
+
+<script type="text/javascript">
+jQuery(function(){
+$("#Go_Top").hide().removeAttr("href");
+if ($(window).scrollTop()>="250") $("#Go_Top").fadeIn("slow")
+$(window).scroll(function(){
+if ($(window).scrollTop()<="250") $("#Go_Top").fadeOut("slow")
+else $("#Go_Top").fadeIn("slow")
+});
+
+$("#Go_Bottom").hide().removeAttr("href");
+if ($(window).scrollTop()<=$(document).height()-"999") $("#Go_Bottom").fadeIn("slow")
+$(window).scroll(function(){
+if ($(window).scrollTop()>=$(document).height()-"999") $("#Go_Bottom").fadeOut("slow")
+else $("#Go_Bottom").fadeIn("slow")
+});
+
+$("#Go_Top").click(function(){
+$("html, body").animate({scrollTop:0},"slow")
+})
+$("#Go_Bottom").click(function(){
+$("html, body").animate({scrollTop:$(document).height()},"slow")
+})
+});
+</script>
+
+<a style='position: fixed; bottom: 100px; right: 50px; cursor:pointer; display:none;'
+href='#' id='Go_Top'>
+<img src="https://anime-spaces.ru/333/knop/icons8-slide-up-50.png" title="Вверх">
+</a>
+<a style='position: fixed; bottom: 30px; right: 50px; cursor:pointer; display:none;'
+href='#' id='Go_Bottom'>
+<img src="https://anime-spaces.ru/333/knop/icons8-vniz-50.png" title="Вниз">
+</a>
+<a style='position: fixed; bottom: 100px; right: 50px; cursor:pointer; display:none;'
+href='#' id='Go_Top'>
+<img src="https://anime-spaces.ru/333/knop/icons8-slide-up-50.png" title="Вверх">
+</a>
+<a style='position: fixed; bottom: 30px; right: 50px; cursor:pointer; display:none;'
+href='#' id='Go_Bottom'>
+<img src="https://anime-spaces.ru/333/knop/icons8-vniz-50.png" title="Вниз">
+</a>
+
+<script type="text/javascript">
+var form_id = 2; // номер почтовой формы
+$.getScript("/js/report.js"); // путь к скрипту
+</script>
+
+adswap-a212c187d4<!--/U1BFOOTER1Z-->
+</div>
+
+<script src="/.s/t/2301/main.js"></script>
+
+
+
+</body>
+</html>
+<!-- 0.13961 (s783) -->

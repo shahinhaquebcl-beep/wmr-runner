@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?><ajax>
+<cmd p="content"><![CDATA[ 
+		<div class="auth-modal auth-modal-local">
+			<div class="auth-modal-base">
+				
+	<div align="left">
+		<form id="frmLg555" method="post" onsubmit="return sendFrm555(this)" data-submitter="sendFrm555" class="uwnd-local-auth">
+			<table border="0" cellpadding="1" cellspacing="0" width="100%">
+				<tr>
+					<td width="35%" nowrap="nowrap">Логин:</td>
+					<td><input type="text" name="user" style="width:95%" maxlength="50" /></td></tr>
+				<tr>
+					<td>Пароль:</td>
+					<td><input type="password" name="password" style="width:95%" maxlength="32" /></td></tr>
+				<tr><td colspan=2></td></tr>
+				<tr>
+					<td nowrap="nowrap">
+						<input id="rem555" type="checkbox" name="rem" value="1" checked /><label for="rem555">запомнить</label>
+						<br /><input id="hid555" type="checkbox" name="hidden" value="1" /><label for="hid555">Скрытый</label></td>
+					<td valign="top">
+						<table border="0" cellpadding="0" cellspacing="0">
+						<tr><td><button id=subbutfrmLg555 class="ubtn-default light-btn" type=submit onclick="this.disabled = this.form.checkValidity(); this.form.requestSubmit(); return false;" >Вход</button></td><td style="padding-left:4px" id="msgL555"></td></tr></table>
+					</td>
+				</tr>
+				<tr>
+				<td style="text-align:center;padding-top:5px;" colspan="2"><a href="javascript:;" rel="nofollow" onclick="new _uWnd('Prm','Напоминание пароля',300,130,{autosize:1,closeonesc:1},{url:'/index/5'});_uWnd.findparent(this).close();return false;">Забыл пароль</a> &middot; <a  href="/index/3">Регистрация</a></td>
+				</tr>
+			</table>
+
+			<input type="hidden" name="a" value="2" />
+			<input type="hidden" name="ajax" value="2" />
+		</form>
+	</div>
+				<div class="social-label">или</div><div class="auth-social-list"><a href="javascript:;" onclick="return uSocialLogin('vkontakte');" data-social="vkontakte" class="login-with vkontakte" title="Войти через ВКонтакте" rel="nofollow"><i></i></a><a href="javascript:;" onclick="return uSocialLogin('yandex');" data-social="yandex" class="login-with yandex" title="Войти через Яндекс" rel="nofollow"><i></i></a></div>
+			</div>
+		</div> ]]></cmd>
+<cmd p="js"><![CDATA[
+sendFrm555 = function( form, data = {} ) {
+			$('#msgL555').html('<div class="myWinLoadS"></div>');
+			_uPostForm(form, { type:'POST', url:'/index/sub/', data, error:function() {
+				_uButtonEn('frmLg555', 1);
+				$('#msgL555').html('<div class="myWinLoadSF" title="Невозможно выполнить запрос, попробуйте позже"></div>');
+				_uWnd.alert('<div class="myWinError">Невозможно выполнить запрос, попробуйте позже</div>', '', { w:250, h:90, tm:3000, pad:'15px' });
+			}})
+			return false
+		}
+
+	function uwndLocalAuthSecuredSubmit(event) {
+		event.preventDefault()
+		try { uwndLocalAuthSetSubmitLoader(this) } catch(e) {}
+
+		grecaptcha.ready(() => {
+			grecaptcha.execute( '6Ld6FvYrAAAAANzpRyKqaorPO3dObyNvmYJjbLNP', { action:'submit' } )
+			.then(token => {
+				const data = { 'g-recaptcha-response':token }
+
+				if ( this.dataset.submitter ) {
+					eval( `${ this.dataset.submitter }.call( window, this, data )` )
+				} else {
+					_uPostForm(this, { type:'POST', url:'/index/', data })
+				}
+			})
+		})
+
+		return false
+	}
+
+	function binduwndLocalAuthSubmitHandler() {
+		const formElement = document.querySelector('form.uwnd-local-auth')
+
+		formElement?.removeAttribute('onsubmit')
+		formElement?.addEventListener('submit', uwndLocalAuthSecuredSubmit.bind( formElement ))
+	}
+
+	document.addEventListener('DOMContentLoaded', binduwndLocalAuthSubmitHandler)
+try { binduwndLocalAuthSubmitHandler() } catch(e) {}
+]]></cmd>
+<cmd p="title"><![CDATA[ Вход на сайт ]]></cmd>
+</ajax>
