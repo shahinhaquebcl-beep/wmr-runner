@@ -34,7 +34,7 @@ from playwright.sync_api import sync_playwright
 def main():
     email, mpw, mtok = mktemp()
     log('mailbox', email)
-    user = 'shahin9247'
+    user = 'shahin9247' + ''.join(random.choice(string.digits) for _ in range(3))
     name = 'Shahin Ahmed'
     pw = 'Kq7vN2xR9pLm4Tzs'
     acct = {'user': user, 'password': pw, 'name': name, 'email': email, 'mail_pw': mpw, 'mail_token': mtok}
@@ -110,4 +110,9 @@ def main():
         log('mail check err', str(e)[:120])
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Exception:
+        import traceback
+        log('EXCEPTION:', traceback.format_exc())
+        sys.exit(1)
