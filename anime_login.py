@@ -30,8 +30,7 @@ with sync_playwright() as p:
     page.screenshot(path='anime_login_form.png')
     # submit
     try:
-        btn = page.locator('button[type="submit"]:visible, input[type="submit"]:visible').first
-        btn.click(timeout=5000)
+        page.click('#siF20', timeout=5000)
     except Exception as e:
         log('click err', str(e)[:150])
         try:
