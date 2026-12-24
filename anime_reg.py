@@ -8,36 +8,54 @@ def log(*a):
         f.write(s + '\n')
 
 def post_json(url, data, headers=None):
-    h = {'Content-Type': 'application/json', 'Accept': 'application/json'}
+    h = {'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) Chrome/131.0 Safari/537.36'}
     if headers: h.update(headers)
     req = urllib.request.Request(url, data=json.dumps(data).encode(), headers=h)
     return json.load(urllib.request.urlopen(req, timeout=30))
 
 def get_json(url, headers=None):
-    h = {'Accept': 'application/json'}
+    h = {'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) Chrome/131.0 Safari/537.36'}
     if headers: h.update(headers)
     req = urllib.request.Request(url, headers=h)
     return json.load(urllib.request.urlopen(req, timeout=30))
 
 def mktemp():
-    d = get_json('https://api.mail.tm/domains')
-    log('domains raw:', json.dumps(d)[:300])
-    if isinstance(d, list):
-        dom = d[0]['domain']
-    else:
-        dom = d['hydra:member'][0]['domain']
-    rnd = ''.join(random.choice(string.ascii_lowercase + string.digits) for _ in range(10))
-    addr = f'{rnd}@{dom}'
-    pw = 'An9' + rnd + '!x'
-    post_json('https://api.mail.tm/accounts', {'address': addr, 'password': pw})
-    tok = post_json('https://api.mail.tm/token', {'address': addr, 'password': pw})['token']
-    return addr, pw, tok
+    for base in ['https://api.mail.tm', 'https://api.mail.gw']:
+        try:
+            d = get_json(base + '/domains')
+            items = d if isinstance(d, list) else d.get('hydra:member', [])
+            log(base, 'domains:', len(items))
+            if not items:
+                continue
+            dom = items[0]['domain']
+            rnd = ''.join(random.choice(string.ascii_lowercase + string.digits) for _ in range(10))
+            addr = f'{rnd}@{dom}'
+            pw = 'An9' + rnd + '!x'
+            post_json(base + '/accounts', {'address': addr, 'password': pw})
+            tok = post_json(base + '/token', {'address': addr, 'password': pw})['token']
+            return addr, pw, tok, base
+        except Exception as e:
+            log(base, 'err:', str(e)[:150])
+    try:
+        d = get_json('https://www.1secmail.com/api/v1/?action=getDomainList')
+        log('1secmail domains:', d[:3] if isinstance(d, list) else d)
+        if d:
+            dom = d[0]
+            login = 'sh' + ''.join(random.choice(string.ascii_lowercase + string.digits) for _ in range(8))
+            return f'{login}@{dom}', '', '', '1secmail:' + login
+    except Exception as e:
+        log('1secmail err', str(e)[:150])
+    return None, None, None, None
 
 from playwright.sync_api import sync_playwright
 
 def main():
-    email, mpw, mtok = mktemp()
-    log('mailbox', email)
+    email, mpw, mtok, mbase = mktemp()
+    log('mailbox', email, mbase)
+    if not email:
+        rnd = ''.join(random.choice(string.ascii_lowercase + string.digits) for _ in range(10))
+        email = f'shahin{rnd}@gmail.com'
+        log('fallback email', email)
     user = 'shahin9247' + ''.join(random.choice(string.digits) for _ in range(3))
     name = 'Shahin Ahmed'
     pw = 'Kq7vN2xR9pLm4Tzs'
@@ -103,13 +121,21 @@ def main():
     # check mails
     try:
         time.sleep(5)
-        msgs = get_json('https://api.mail.tm/messages', {'Authorization': 'Bearer ' + mtok})
-        lst = msgs if isinstance(msgs, list) else msgs.get('hydra:member', [])
-        log('mails:', [(m.get('subject'), m.get('from')) for m in lst])
-        if lst:
-            mid = lst[0]['id']
-            m = get_json(f'https://api.mail.tm/messages/{mid}', {'Authorization': 'Bearer ' + mtok})
-            log('mail text:', (m.get('text') or '')[:800])
+        if mbase and mbase.startswith('1secmail:'):
+            lg = mbase.split(':', 1)[1]
+            msgs = get_json(f'https://www.1secmail.com/api/v1/?action=getMessages&login={lg}&domain={email.split("@")[1]}')
+            log('1sec mails:', msgs[:3])
+            if msgs:
+                mm = get_json(f'https://www.1secmail.com/api/v1/?action=readMessage&login={lg}&domain={email.split("@")[1]}&id={msgs[0]["id"]}')
+                log('1sec mail text:', (mm.get('textBody') or mm.get('body') or '')[:800])
+        elif mbase:
+            msgs = get_json(mbase + '/messages', {'Authorization': 'Bearer ' + mtok})
+            lst = msgs if isinstance(msgs, list) else msgs.get('hydra:member', [])
+            log('mails:', [(m.get('subject'), m.get('from')) for m in lst])
+            if lst:
+                mid = lst[0]['id']
+                m = get_json(f'{mbase}/messages/{mid}', {'Authorization': 'Bearer ' + mtok})
+                log('mail text:', (m.get('text') or '')[:800])
     except Exception as e:
         log('mail check err', str(e)[:120])
 
