@@ -1,0 +1,328 @@
+{
+  "cookies": [
+    {
+      "name": "_GRECAPTCHA",
+      "value": "09AKhCRwhB4B6N7uNPPEt3s-DPWInIJOKahdQvA8rIo9VIWnnHOVeuFctS7_pFy6o5iR84qN1FBEIvUxwU6vy3Jf0",
+      "domain": "www.google.com",
+      "path": "/recaptcha",
+      "expires": 1813664449.169284,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "0turki-cityuzll",
+      "value": "1798112392",
+      "domain": ".anime-spaces.ru",
+      "path": "/",
+      "expires": 1829648392.938382,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "bh",
+      "value": "EkIiSGVhZGxlc3NDaHJvbWUiO3Y9IjE2MSIsICJDaHJvbWl1bSI7dj0iMTYxIiwgIk5vdDtBPUJyYW5kIjt2PSIyNCIqAj8wOgciTGludXgiYImJtNkGahncyumIDvKst6UL+/rw5w3r//32D6SYzYcI",
+      "domain": ".yandex.ru",
+      "path": "/",
+      "expires": 1832672393,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "_ym_uid",
+      "value": "1798112393125827403",
+      "domain": ".anime-spaces.ru",
+      "path": "/",
+      "expires": 1829648393,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "_ym_d",
+      "value": "1798112393",
+      "domain": ".anime-spaces.ru",
+      "path": "/",
+      "expires": 1829648393,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "is_gdpr",
+      "value": "0",
+      "domain": ".yandex.ru",
+      "path": "/",
+      "expires": 1832672393.798232,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "is_gdpr_b",
+      "value": "CPeeBhDmrgM=",
+      "domain": ".yandex.ru",
+      "path": "/",
+      "expires": 1832672393.798282,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "_yasc",
+      "value": "NLLew8M5XN1lIKBl3twdL5ydb68u19bLW/Fbyp1QkejBJQ6mjt4/JZH4oOJLJ/rTC1iR",
+      "domain": ".yandex.ru",
+      "path": "/",
+      "expires": 1832672393.798294,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "pi",
+      "value": "4dSqGIK2KuqHYtt+3xHNvVXFxR4orGbwATxbtmHEmR88wqDu/nDgzM47awHGyHhxHxa6NI4NQBkhm6Ky5Re6M/dqIYM=",
+      "domain": ".yandex.ru",
+      "path": "/",
+      "expires": 1832672393.798307,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://anime-spaces.ru",
+      "_crHasCrossSiteAncestor": true
+    },
+    {
+      "name": "i",
+      "value": "bowDNiYBQ2bDwVAKLfAeb6aewpYg3pVdxN3zs1DxEtiWNbAZ55MHfoAt1lYrlAWQncimoTt1J/KicHbv3Ds7YSszKDI=",
+      "domain": ".yandex.ru",
+      "path": "/",
+      "expires": 1832672393.79833,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "yandexuid",
+      "value": "8428886331798112393",
+      "domain": ".yandex.ru",
+      "path": "/",
+      "expires": 1832672393.798343,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "yashr",
+      "value": "5896792651798112393",
+      "domain": ".yandex.ru",
+      "path": "/",
+      "expires": 1829648393,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://anime-spaces.ru",
+      "_crHasCrossSiteAncestor": true
+    },
+    {
+      "name": "sync_cookie_csrf",
+      "value": "1664186130fake",
+      "domain": ".mc.yandex.com",
+      "path": "/",
+      "expires": 1798112993,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "sync_cookie_csrf",
+      "value": "1423519159fake",
+      "domain": ".mc.yandex.ru",
+      "path": "/",
+      "expires": 1798112994,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "_ym_isad",
+      "value": "2",
+      "domain": ".anime-spaces.ru",
+      "path": "/",
+      "expires": 1798184394,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "yandexuid",
+      "value": "8428886331798112393",
+      "domain": ".yandex.com",
+      "path": "/",
+      "expires": 1829648394,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "yuidss",
+      "value": "8428886331798112393",
+      "domain": ".yandex.com",
+      "path": "/",
+      "expires": 1829648394,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "i",
+      "value": "bowDNiYBQ2bDwVAKLfAeb6aewpYg3pVdxN3zs1DxEtiWNbAZ55MHfoAt1lYrlAWQncimoTt1J/KicHbv3Ds7YSszKDI=",
+      "domain": ".yandex.com",
+      "path": "/",
+      "expires": 1832672394.337413,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "sync_cookie_ok",
+      "value": "synced",
+      "domain": ".mc.yandex.com",
+      "path": "/",
+      "expires": 1798198794,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "yabs-sid",
+      "value": "1594579611798112394",
+      "domain": "mc.yandex.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "ymex",
+      "value": "1829648394.yrts.1798112394",
+      "domain": ".yandex.com",
+      "path": "/",
+      "expires": 1829648394,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "receive-cookie-deprecation",
+      "value": "1",
+      "domain": ".yandex.com",
+      "path": "/",
+      "expires": 1829648449,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://anime-spaces.ru",
+      "_crHasCrossSiteAncestor": true
+    },
+    {
+      "name": "_ym_visorc",
+      "value": "w",
+      "domain": ".anime-spaces.ru",
+      "path": "/",
+      "expires": 1798114249,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "bh",
+      "value": "EkAiSGVhZGxlc3NDaHJvbWUiO3Y9IjE2MSIsIkNocm9taXVtIjt2PSIxNjEiLCJOb3Q7QT1CcmFuZCI7dj0iMjQiGgN4ODYiDDE2MS4wLjgyMTkuNCoCPzA6BUxpbnV4SgI2NFJYIkhlYWRsZXNzQ2hyb21lIjt2PSIxNjEuMC44MjE5LjQiLCJDaHJvbWl1bSI7dj0iMTYxLjAuODIxOS40IiwiTm90O0E9QnJhbmQiO3Y9IjI0LjAuMC4wImDBibTZBmoZ3MrpiA7yrLelC/v68OcN6//99g+kmM2HCA==",
+      "domain": ".yandex.com",
+      "path": "/",
+      "expires": 1832672449,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "_yasc",
+      "value": "rKZ99yDB31tgcK2IFNHFIP75Ttd0K6ptLtG9H0a7Y2k/qOED4EW1vbjunHyL2n2bC7McAjg=",
+      "domain": ".yandex.com",
+      "path": "/",
+      "expires": 1832672449.239107,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://anime-spaces.ru",
+      "localStorage": [
+        {
+          "name": "_ym_synced",
+          "value": "{\"com\":29968539}"
+        },
+        {
+          "name": "_ym_retryReqs",
+          "value": "{}"
+        },
+        {
+          "name": "_ym1032095:0_reqNum",
+          "value": "4"
+        },
+        {
+          "name": "dls_visitor_d346f52e856ac4a5e5b4c5adab54e7ce",
+          "value": "9eba01af00a91c4231a583e875c96c4d"
+        },
+        {
+          "name": "_ym_wv2rf:1032095:0",
+          "value": "1"
+        },
+        {
+          "name": "_ym50719234_lastHit",
+          "value": "1798112414647"
+        },
+        {
+          "name": "_ym_uid",
+          "value": "\"1798112393125827403\""
+        },
+        {
+          "name": "_ym1032095_lsid",
+          "value": "1599613599043"
+        },
+        {
+          "name": "_ym50719234_lsid",
+          "value": "868804048787"
+        },
+        {
+          "name": "_ym50719234:0_reqNum",
+          "value": "4"
+        },
+        {
+          "name": "_grecaptcha",
+          "value": "09AKhCRwgYmNExbTMr3H5pohFOop5dBpmworo754xiKhfRRtO65etpxOucvF1DqC20AB17LOxRyJITwgmIsfkDcUUyuaTshDHBxevugnwriB9WYusMydgJiUDJ2X4NfWL3"
+        },
+        {
+          "name": "_ym_wv2rf:50719234:0",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "origin": "https://www.google.com",
+      "localStorage": [
+        {
+          "name": "rc::a",
+          "value": "c3F6bzhxbTRwOW85"
+        },
+        {
+          "name": "rc::f",
+          "value": "0aAMwerLeZeD02x6131jgIeTueD9yTmph38GdCClrCIg7Oeq_C_Dch5reDKBwXp0655yw_IQc"
+        }
+      ]
+    }
+  ]
+}
