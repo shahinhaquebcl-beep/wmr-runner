@@ -1,7 +1,6 @@
 import base64
 import json
 import os
-import re
 import sys
 import time
 from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
@@ -79,7 +78,8 @@ def main():
         log('AUTH_FAIL no COOKIES_B64')
         return 2
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=['--disable-dev-shm-usage', '--no-sandbox'])
+        browser = p.chromium.launch(headless=True, args=[
+            '--disable-dev-shm-usage', '--no-sandbox', '--disable-popup-blocking'])
         context = browser.new_context(locale='ru-RU', user_agent=(
             'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) '
             'Chrome/131.0.0.0 Safari/537.36'))
@@ -128,17 +128,28 @@ def main():
 
             np = None
             try:
-                with context.expect_page(timeout=10000) as pinfo:
-                    page.evaluate("""(id) => {
-                        const a = document.getElementById('adstatus' + id);
-                        if (a) a.click();
-                    }""", cid)
+                with context.expect_page(timeout=9000) as pinfo:
+                    try:
+                        page.click('#adstatus' + cid, timeout=5000)
+                    except Exception:
+                        page.evaluate("""(id) => {
+                            const a = document.getElementById('adstatus' + id);
+                            if (a) a.click();
+                        }""", cid)
                 np = pinfo.value
             except PWTimeout:
                 np = None
             except Exception as e:
                 log('click err', cid, str(e)[:90])
-            if np is None:
+
+            if np is not None:
+                target_page = np
+                is_popup = True
+            elif page.url and 'serfingnew.php' not in page.url:
+                target_page = page
+                is_popup = False
+                log('same-tab view', cid)
+            else:
                 log('no new tab', cid)
                 fail.add(cid)
                 nav(page)
@@ -146,17 +157,19 @@ def main():
                 if nb is not None:
                     b = nb
                 continue
+
             try:
                 try:
-                    np.wait_for_load_state('domcontentloaded', timeout=20000)
+                    target_page.wait_for_load_state('domcontentloaded', timeout=20000)
                 except Exception:
                     pass
-                np.wait_for_timeout(int((timer + PAD) * 1000))
+                target_page.wait_for_timeout(int((timer + PAD) * 1000))
             finally:
-                try:
-                    np.close()
-                except Exception:
-                    pass
+                if is_popup:
+                    try:
+                        target_page.close()
+                    except Exception:
+                        pass
             page.bring_to_front()
             nav(page)
             nb = balance(page)
