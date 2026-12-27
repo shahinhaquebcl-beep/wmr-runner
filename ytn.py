@@ -135,7 +135,12 @@ def watch_one(context, page, task):
                 break
             popup.wait_for_timeout(800)
         if not ready:
-            return False, 'player not ready'
+            info = ''
+            try:
+                info = popup.evaluate("() => JSON.stringify({u: location.href, t: document.title, yt: typeof YT, vy: typeof v_y, pr: typeof pr, tm: typeof timer, txt: (document.body.innerText || '').slice(0, 300)})")
+            except Exception as e:
+                info = str(e)[:120]
+            return False, 'player not ready ' + str(info)[:700]
 
         try:
             popup.evaluate("() => { try { v_y.mute(); v_y.playVideo(); } catch(e){} }")
