@@ -77,16 +77,32 @@ def list_tasks(page):
 
 
 def open_list(page):
-    page.goto(YTN_URL, wait_until='domcontentloaded', timeout=60000)
-    page.wait_for_timeout(1200)
+    last = None
+    for attempt in range(3):
+        try:
+            page.goto(YTN_URL, wait_until='commit', timeout=45000)
+            try:
+                page.wait_for_selector('#osn_money, a.serf_hash', timeout=25000)
+            except Exception:
+                pass
+            page.wait_for_timeout(1500)
+            return True
+        except Exception as e:
+            last = e
+            log('goto retry %d: %s' % (attempt + 1, str(e)[:100]))
+            try:
+                page.wait_for_timeout(3000)
+            except Exception:
+                pass
+    raise last
 
 
 def watch_one(context, page, task):
     tid = task['id']
     clicked = False
     try:
-        page.goto(YTN_URL, wait_until='domcontentloaded', timeout=60000)
-        page.wait_for_timeout(1000)
+        open_list(page)
+        page.wait_for_timeout(800)
         loc = page.locator('#adstatus' + tid)
         if loc.count() == 0 or not loc.first.is_visible():
             return False, 'not found'
@@ -202,7 +218,12 @@ def main():
         context.add_cookies(cookies)
         context.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined})")
         page = context.new_page()
-        open_list(page)
+        try:
+            open_list(page)
+        except Exception as e:
+            log('SITE_FAIL', str(e)[:140])
+            browser.close()
+            return 3
         b = balance(page)
         if b is None:
             log('AUTH_FAIL page=', page.url[:90], 'title=', page.title()[:60])
@@ -223,7 +244,12 @@ def main():
             if fails >= MAX_FAIL:
                 log('MAX_FAIL HIT')
                 break
-            open_list(page)
+            try:
+                open_list(page)
+            except Exception as e:
+                fails += 1
+                log('list reload fail:', str(e)[:100])
+                continue
             tasks = list_tasks(page)
             todo = [t for t in tasks if t['id'] not in done and t['price'] > 0]
             if not todo:
