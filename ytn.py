@@ -1,5 +1,6 @@
 import base64
 import json
+import math
 import os
 import sys
 import time
@@ -29,13 +30,6 @@ def load_cookies():
             c['expires'] = exp / 1000.0
         out.append(c)
     return out
-
-
-def osn_text(page):
-    try:
-        return page.evaluate("() => { const e=document.getElementById('osn_money'); return e ? e.innerText.trim() : ''; }")
-    except Exception:
-        return ''
 
 
 def balance(page):
@@ -97,114 +91,45 @@ def open_list(page):
     raise last
 
 
-def watch_one(context, page, task):
-    tid = task['id']
-    clicked = False
+def post(page, url, payload):
+    js = """([url, payload]) => new Promise(resolve => {
+        if (typeof $ === 'undefined') return resolve('ERR:nojquery');
+        $.post(url, payload, function (b) { resolve(String(b)); })
+         .fail(function (x, st) { resolve('ERR:' + st + ':' + x.status); });
+    })"""
     try:
-        open_list(page)
-        page.wait_for_timeout(800)
-        loc = page.locator('#adstatus' + tid)
-        if loc.count() == 0 or not loc.first.is_visible():
-            return False, 'not found'
-        with context.expect_page(timeout=25000) as pi:
-            loc.first.click()
-            clicked = True
-        popup = pi.value
+        return page.evaluate(js, [url, payload])
     except Exception as e:
-        return False, 'click/popup: ' + str(e)[:120]
+        return 'ERR:' + str(e)[:120]
 
-    ok = False
-    reason = ''
+
+def credit_one(page, task):
+    r = post(page, 'ajax_vyt.php', {
+        'load_video': 1, 'id': task['id'], 'time': task['time'],
+        'hash': task['hash'], 'scrt': 0,
+    })
+    if not r or not r.startswith('ok'):
+        return False, 'load ' + str(r)[:100], 'soft'
+    b = r.split('|-|')
+    if len(b) < 9:
+        return False, 'bad load ' + str(r)[:100], 'hard'
     try:
-        popup.set_default_timeout(8000)
-        popup.wait_for_load_state('domcontentloaded', timeout=20000)
-        try:
-            popup.wait_for_timeout(1500)
-        except Exception:
-            pass
-
-        # wait for YT.Player ready
-        ready = False
-        for _ in range(30):
-            try:
-                r = popup.evaluate("() => (typeof v_y !== 'undefined' && v_y && typeof v_y.getPlayerState === 'function' && typeof pr !== 'undefined' && pr == 1)")
-            except Exception:
-                r = False
-            if r:
-                ready = True
-                break
-            popup.wait_for_timeout(800)
-        if not ready:
-            info = ''
-            try:
-                info = popup.evaluate("() => JSON.stringify({u: location.href, t: document.title, yt: typeof YT, vy: typeof v_y, pr: typeof pr, tm: typeof timer, txt: (document.body.innerText || '').slice(0, 300)})")
-            except Exception as e:
-                info = str(e)[:120]
-            return False, 'player not ready ' + str(info)[:700]
-
-        try:
-            popup.evaluate("() => { try { v_y.mute(); v_y.playVideo(); } catch(e){} }")
-        except Exception:
-            pass
-
-        limit = time.time() + int(task.get('time') or 10) + 60
-        last_state = None
-        while time.time() < limit:
-            try:
-                s = popup.evaluate("() => ({t: (typeof timer !== 'undefined' ? timer : null), st: (typeof v_y !== 'undefined' && v_y && v_y.getPlayerState ? v_y.getPlayerState() : null), ct: (typeof v_y !== 'undefined' && v_y && v_y.getCurrentTime ? v_y.getCurrentTime() : null)})")
-            except Exception:
-                break
-            if not isinstance(s, dict):
-                break
-            st = s.get('st')
-            if st != last_state:
-                log('  player state', st, 'ct', s.get('ct'), 'timer', s.get('t'))
-                last_state = st
-            if st in (100, 101, 150):
-                return False, 'yt error state %s' % st
-            if st != 1:
-                try:
-                    popup.evaluate("() => { try { v_y.mute(); v_y.playVideo(); } catch(e){} }")
-                except Exception:
-                    pass
-            t = s.get('t')
-            if t is not None and t <= 0:
-                break
-            popup.wait_for_timeout(1400)
-        else:
-            return False, 'timer timeout'
-
-        # ensure playing then trigger check
-        try:
-            popup.evaluate("() => { try { v_y.mute(); if (v_y.getPlayerState() != 1) v_y.playVideo(); } catch(e){} }")
-            popup.wait_for_timeout(1200)
-            popup.evaluate("() => { try { check(); } catch(e){} }")
-        except Exception as e:
-            return False, 'check err: ' + str(e)[:100]
-
-        for _ in range(24):
-            popup.wait_for_timeout(300)
-            try:
-                url = popup.url
-                txt = popup.evaluate("() => { const e=document.getElementById('tt'); return e ? e.innerText : ''; }")
-            except Exception:
-                url, txt = '', ''
-            if 'youtube.com' in url:
-                ok = True
-                break
-            if txt and 'Ошибка' in txt:
-                reason = 'server error'
-                break
-        if not ok and not reason:
-            reason = 'no redirect'
-        return ok, reason
-    except Exception as e:
-        return False, str(e)[:120]
-    finally:
-        try:
-            popup.close()
-        except Exception:
-            pass
+        timer = float(b[1])
+    except Exception:
+        return False, 'bad timer ' + str(b[1])[:30], 'hard'
+    wait_ms = int((timer + 2.0) * 1000)
+    log('  loaded vid=%s t=%s wait=%ss' % (b[2], int(timer), int(timer + 2)))
+    page.wait_for_timeout(wait_ms)
+    ct = int(math.ceil((timer + 1.0) * 1.3))
+    dur = max(120, ct + 30)
+    r2 = post(page, 'https://wmrfast.com/ajax_vyt132.php', {
+        'check_yt_new': 1, 'id': b[4], 'hash': b[5], 'hash2': b[6],
+        'time': b[7], 'video': b[2], 'timer': int(round(timer)),
+        'vss': 2, 'ct': ct, 'dur': dur,
+    })
+    if not r2 or 'Ошибка' in r2 or r2.startswith('ERR'):
+        return False, 'check ' + str(r2)[:120], 'hard'
+    return True, str(r2)[:160], 'ok'
 
 
 def main():
@@ -215,13 +140,11 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, args=[
             '--disable-dev-shm-usage', '--no-sandbox', '--disable-popup-blocking',
-            '--autoplay-policy=no-user-gesture-required', '--mute-audio',
-            '--disable-blink-features=AutomationControlled'])
+            '--autoplay-policy=no-user-gesture-required', '--mute-audio'])
         context = browser.new_context(locale='ru-RU', user_agent=(
             'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) '
             'Chrome/131.0.0.0 Safari/537.36'))
         context.add_cookies(cookies)
-        context.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined})")
         page = context.new_page()
         try:
             open_list(page)
@@ -258,26 +181,21 @@ def main():
             tasks = list_tasks(page)
             todo = [t for t in tasks if t['id'] not in done and t['price'] > 0]
             if not todo:
-                log('no more tasks; total seen=', len(tasks))
+                log('no more tasks; total seen=', len(tasks), 'done=', len(done))
                 break
             task = todo[0]
-            log('task', task['id'], 'price', task['price'], 'time', task['time'], '|', task['title'])
-            ok, reason = watch_one(context, page, task)
+            log('task', task['id'], 'price', task['price'], '|', task['title'])
+            ok, reason, kind = credit_one(page, task)
             done.add(task['id'])
             if ok:
                 credited += 1
                 fails = 0
-                log('  OK credited #%d' % credited)
+                log('  OK credited #%d: %s' % (credited, reason))
+            elif kind == 'soft':
+                log('  SKIP:', reason)
             else:
                 fails += 1
                 log('  FAIL:', reason)
-            for extra in list(context.pages):
-                if extra is not page:
-                    try:
-                        extra.close()
-                    except Exception:
-                        pass
-            page.wait_for_timeout(1000)
 
         try:
             open_list(page)
